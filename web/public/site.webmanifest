@@ -1,0 +1,32 @@
+{
+  "name": "BTC Giải Đấu - DTR Tournament Desk",
+  "short_name": "BTC Giải Đấu",
+  "description": "Nền tảng tổ chức giải bóng rổ 3x3. Tự động xếp lịch thi đấu, chia bảng, bấm điểm bóng rổ live chuẩn và xuất biên bản điện tử nhanh chóng.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#06182c",
+  "theme_color": "#08233e",
+  "icons": [
+    {
+      "src": "/favicon-48x48.png",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

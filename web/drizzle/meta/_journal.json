@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1792409265326,
+      "tag": "0000_broad_pandemic",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1792907150310,
+      "tag": "0001_bumpy_hellfire_club",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1792933011558,
+      "tag": "0002_plans_ctv",
+      "breakpoints": true
+    }
+  ]
+}

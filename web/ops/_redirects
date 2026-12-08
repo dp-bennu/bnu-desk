@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA & Clean Route Redirects
+/bien-ban       /scoresheet     200
+/chieu-diem     /scoreboard     200
+/*              /index.html     200

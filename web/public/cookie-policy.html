@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Chính sách Cookie — BTC GIẢI ĐẤU (BNU-DESK)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#08233e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card-bg: #ffffff;
+      --border: #08233e;
+      --primary: #0d3b66;
+      --primary-deep: #08233e;
+      --accent-cream: #faf0ca;
+      --gold: #f4d35e;
+      --ink: #08233e;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --green: #10b981;
+      --px-shadow-sm: 2px 2px 0px #08233e;
+      --px-shadow: 3px 3px 0px #08233e;
+      --px-shadow-lg: 5px 5px 0px #08233e;
+      --px-transition: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #0d3b66 !important; color: #faf0ca !important; -webkit-text-fill-color: #faf0ca !important; }
+    input, textarea, select { user-select: text !important; -webkit-user-select: text !important; }
+    input::selection, textarea::selection { background: #0d3b66 !important; color: #faf0ca !important; -webkit-text-fill-color: #faf0ca !important; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(13, 59, 102, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(13, 59, 102, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0;
+      margin: 0;
+    }
+    header.policy-header {
+      background: var(--primary);
+      border-bottom: 3px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: opacity var(--px-transition);
+    }
+    .brand-link:hover { opacity: 0.9; }
+    .brand-logo {
+      width: 40px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(1px 1px 0px #08233e);
+    }
+    .brand-domain {
+      font-family: 'Chakra Petch', monospace, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 1px 1px 0px #08233e;
+    }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 0;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--px-shadow-sm);
+      transition: transform var(--px-transition), box-shadow var(--px-transition), background-color var(--px-transition);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--accent-cream); transform: translate(-1px, -1px); box-shadow: var(--px-shadow); }
+      .btn-primary:hover { background: #fbe17d; }
+    }
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+    .btn-primary { background: var(--gold); border-color: var(--border); color: var(--ink); }
+    .container {
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .policy-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 0;
+      padding: 40px;
+      box-shadow: var(--px-shadow-lg);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 0;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: #d1fae5;
+      color: #065f46;
+      border: 2px solid var(--border);
+      box-shadow: var(--px-shadow-sm);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .updated-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      display: block;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 16px;
+    }
+    .toc-box {
+      background: var(--accent-cream);
+      border: 2px solid var(--border);
+      border-radius: 0;
+      padding: 20px;
+      margin-bottom: 36px;
+      box-shadow: var(--px-shadow);
+    }
+    .toc-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .toc-list { list-style: none; padding-left: 0; }
+    .toc-list li { margin-bottom: 8px; }
+    .toc-list a { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .toc-list a:hover { text-decoration: underline; color: var(--ink); }
+    h2 {
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 36px;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+    p, ul, ol { margin-bottom: 16px; color: var(--text); font-size: 14.5px; }
+    ul, ol { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    .callout {
+      background: #ecfdf5;
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--green);
+      padding: 16px 20px;
+      border-radius: 0;
+      box-shadow: var(--px-shadow-sm);
+      margin: 20px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 13.5px;
+      border: 2px solid var(--border);
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      text-align: left;
+    }
+    th {
+      background: var(--primary);
+      color: var(--accent-cream);
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 12.5px;
+    }
+    tr:nth-child(even) { background: var(--bg); }
+    footer.policy-footer {
+      border-top: 3px solid var(--border);
+      padding: 30px 20px;
+      margin-top: 60px;
+      text-align: center;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: var(--primary);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--accent-cream); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+    @media (max-width: 768px) {
+      .policy-card { padding: 24px 16px; }
+      h1 { font-size: 22px; }
+      header.policy-header { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      table { display: block; overflow-x: auto; max-width: 100%; }
+      code { word-break: break-word; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="policy-header">
+    <a href="index.html" class="brand-link" aria-label="BNU-DESK — Về trang chủ">
+      <img class="brand-logo" src="logo.png" alt="BNU-DESK" width="40" height="34"><span class="brand-domain">BNU-DESK</span>
+    </a>
+    <div class="header-actions">
+      <button class="btn" onclick="window.print()">🖨 In / PDF</button>
+      <a href="index.html" class="btn btn-primary">← Về Ứng Dụng</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <article class="policy-card">
+      <span class="badge">Công Nghệ Lưu Trữ</span>
+      <h1>CHÍNH SÁCH COOKIE VÀ LƯU TRỮ CỤC BỘ</h1>
+      <span class="updated-date">Áp dụng cho tên miền <strong>BNU-DESK</strong> & ứng dụng DTR Tournament Desk · Cập nhật ngày 25/10/2026</span>
+
+      <div class="toc-box">
+        <div class="toc-title">MỤC LỤC ĐIỀU HƯỚNG NHANH</div>
+        <ul class="toc-list">
+          <li><a href="#sec-1">1. Giới thiệu Cookie & Bộ nhớ trình duyệt</a></li>
+          <li><a href="#sec-2">2. Cam kết không theo dõi bên thứ ba (Zero Tracking)</a></li>
+          <li><a href="#sec-3">3. Chi tiết các thành phần lưu trữ thiết yếu</a></li>
+          <li><a href="#sec-4">4. Cơ chế đồng bộ không lưu vết (BroadcastChannel)</a></li>
+          <li><a href="#sec-5">5. Cơ chế giải phóng RAM nhạy cảm (Memory Purging)</a></li>
+          <li><a href="#sec-6">6. Hướng dẫn kiểm tra và xóa dữ liệu trình duyệt</a></li>
+          <li><a href="#sec-7">7. Thông tin liên hệ</a></li>
+        </ul>
+      </div>
+
+      <section id="sec-1">
+        <h2>1. Giới thiệu Cookie & Bộ nhớ trình duyệt</h2>
+        <p>Hệ thống <strong>BTC GIẢI ĐẤU</strong> (<code>BNU-DESK</code>) sử dụng Cookie cùng các công nghệ lưu trữ dữ liệu tại máy khách (Browser Web Storage bao gồm <code>localStorage</code> và <code>sessionStorage</code>) nhằm mang lại trải nghiệm điều hành giải đấu thể thao tức thì (độ trễ 0ms) và cho phép vận hành liên tục ngay cả khi mất kết nối internet tại sân đấu.</p>
+      </section>
+
+      <section id="sec-2">
+        <h2>2. Cam kết không theo dõi bên thứ ba (Zero Tracking)</h2>
+        <div class="callout">
+          <strong>Cam kết bảo vệ quyền riêng tư tuyệt đối:</strong> Chúng tôi <strong>HOÀN TOÀN KHÔNG</strong> sử dụng Cookie quảng cáo hoặc Cookie theo dõi bên thứ ba (như Facebook Pixel, Google Ads Tracking). Chúng tôi không lưu vết lịch sử mua sắm và không bán dữ liệu của bạn cho bất kỳ đơn vị quảng cáo nào.
+        </div>
+      </section>
+
+      <section id="sec-3">
+        <h2>3. Chi tiết các thành phần lưu trữ thiết yếu</h2>
+        <p>Hệ thống chỉ sử dụng các thành phần lưu trữ kỹ thuật phục vụ trực tiếp cho việc điều hành trận đấu:</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Tên thành phần</th>
+              <th>Công nghệ</th>
+              <th>Mục đích sử dụng</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>sb-auth-token</code></td>
+              <td>Cookie / LocalStorage</td>
+              <td>Duy trì phiên đăng nhập bảo mật của Ban tổ chức qua chuẩn PKCE (Supabase Auth).</td>
+            </tr>
+            <tr>
+              <td><code>fiba3x3_live_state</code></td>
+              <td>LocalStorage</td>
+              <td>Lưu trữ dữ liệu bảng điểm thời gian thực (điểm số, đồng hồ 12s, còi báo, lỗi đồng đội) để phát lên Màn hình máy chiếu LED.</td>
+            </tr>
+            <tr>
+              <td><code>fiba3x3_ld_theme</code> & <code>fiba3x3_ld_palette</code></td>
+              <td>LocalStorage</td>
+              <td>Ghi nhớ tùy chọn giao diện LED Dark/Slate và màu sắc số điện tử của bàn thư ký.</td>
+            </tr>
+            <tr>
+              <td><code>scoresheet_split_ratio</code></td>
+              <td>LocalStorage</td>
+              <td>Ghi nhớ tỷ lệ chia đôi màn hình giữa Biên bản thi đấu 3x3 và bảng HUD điều khiển.</td>
+            </tr>
+            <tr>
+              <td><code>dtr-score-check:...</code></td>
+              <td>LocalStorage</td>
+              <td>Cơ chế đối soát điểm độc lập giữa Trọng tài bấm giờ và Thư ký ghi biên bản để cảnh báo lệch điểm.</td>
+            </tr>
+            <tr>
+              <td><code>btc-browser-test-v1</code></td>
+              <td>LocalStorage</td>
+              <td>Lưu trữ giải đấu thử nghiệm ngoại tuyến (Offline Test Mode) cho phép chạy giải không cần mạng internet.</td>
+            </tr>
+            <tr>
+              <td><code>dtr-return-hash</code></td>
+              <td>SessionStorage</td>
+              <td>Ghi nhớ giải đấu bạn đang xem trước khi đăng nhập Google OAuth để đưa bạn quay lại đúng màn hình ban đầu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="sec-4">
+        <h2>4. Cơ chế đồng bộ không lưu vết (BroadcastChannel)</h2>
+        <p>Hệ thống sử dụng kênh <code>BroadcastChannel('fiba3x3_live_sync')</code> để truyền tín hiệu tốc độ cao giữa Tab Bàn bấm giờ và Tab Màn hình chiếu LED. Kênh này chỉ vận hành trong bộ nhớ tạm (In-Memory) và hoàn toàn không ghi vết dữ liệu xuống ổ đĩa máy tính.</p>
+      </section>
+
+      <section id="sec-5">
+        <h2>5. Cơ chế giải phóng RAM nhạy cảm (Memory Purging)</h2>
+        <p>Khi BTC nạp tệp danh sách đăng ký từ Google Forms hoặc Excel, hệ thống chỉ giữ lại cột tên đội và tên lãnh đội trong phiên làm việc. Mọi cột dữ liệu dư thừa khác (CCCD, email VĐV, mốc thời gian...) đều được **tự động xóa sạch khỏi bộ nhớ RAM của trình duyệt ngay khi đóng hộp thoại**, đảm bảo không lưu lại bất kỳ dữ liệu nhạy cảm nào.</p>
+      </section>
+
+      <section id="sec-6">
+        <h2>6. Hướng dẫn kiểm tra và xóa dữ liệu trình duyệt</h2>
+        <p>Bạn có toàn quyền xóa bỏ các dữ liệu lưu trữ này trong phần Cài đặt của trình duyệt:</p>
+        <ul>
+          <li><strong>Google Chrome & Edge:</strong> Vào <code>Cài đặt</code> > <code>Quyền riêng tư và bảo mật</code> > <code>Xóa dữ liệu duyệt web</code> > Chọn <code>Cookie và dữ liệu trang web khác</code>.</li>
+          <li><strong>Safari:</strong> Vào <code>Tuỳ chọn</code> > <code>Quyền riêng tư</code> > <code>Quản lý dữ liệu trang web</code> > Chọn <code>BNU-DESK</code> > <code>Xoá</code>.</li>
+        </ul>
+        <p><em>Lưu ý: Nếu bạn đang sử dụng chế độ Thử nghiệm ngoại tuyến (Test Mode), việc xóa LocalStorage sẽ xóa dữ liệu giải thử nghiệm. Hãy bấm nút <strong>"Xuất bản sao JSON"</strong> để lưu lại tệp giải đấu trước khi xóa.</em></p>
+      </section>
+
+      <section id="sec-7">
+        <h2>7. Thông tin liên hệ</h2>
+        <div class="callout">
+          <strong>Ban Quản Trị Hệ Thống BTC GIẢI ĐẤU</strong><br>
+          Website: <a href="" style="color:#10b981;"></a><br>
+          Email hỗ trợ: <a href="mailto:team@bnu-desk.local" style="color:#10b981;">team@bnu-desk.local</a><br>
+          Fanpage: <a href="#" target="_blank" rel="noopener noreferrer" style="color:#10b981;">Đội thi BNU-DESK</a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+  <footer class="policy-footer">
+    <div>BTC GIẢI ĐẤU · BNU-DESK — Nền tảng điều hành giải đấu bóng rổ</div>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Chính sách bảo mật</a> ·
+      <a href="terms-of-service.html">Điều khoản sử dụng</a> ·
+      <a href="cookie-policy.html">Chính sách Cookie</a> ·
+      <a href="refund-policy.html">Chính sách hoàn tiền</a>
+    </div>
+  </footer>
+
+</body>
+</html>

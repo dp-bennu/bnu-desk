@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Biên bản thi đấu bóng rổ FIBA 5x5 - Chuẩn 1 trang A4</title>
+<style>
+  /* ================= RESET & PRINT SETUP ================= */
+  @page {
+    size: A4 portrait;
+    margin: 4mm 5mm; /* Lề in an toàn tuyệt đối cho mọi máy in văn phòng */
+  }
+  
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  html, body {
+    width: 100%;
+    height: 100%;
+    color: #000;
+    font-family: 'Be Vietnam Pro', Arial, Helvetica, sans-serif;
+  }
+
+  body {
+    background: #404448;
+    padding: 15px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+
+  /* Khung tờ giấy A4 chuẩn: 210mm x 297mm.
+     Trừ lề (4mm trên/dưới, 5mm trái/phải) => Kích thước hiển thị 200mm x 288mm */
+  .sheet-container {
+    background: #ffffff;
+    width: 200mm;
+    height: 288mm;
+    max-height: 288mm;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    page-break-after: avoid;
+    page-break-before: avoid;
+  }
+
+  /* 1. Header Cặp đấu đầu trang */
+  .header-match {
+    flex-shrink: 0;
+    height: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 0 4px 2px 4px;
+    border-bottom: 2px solid #000;
+  }
+  .header-match .team-line { flex: 1; }
+  .header-match .vs-label {
+    padding: 0 14px;
+    text-transform: lowercase;
+    font-style: italic;
+    font-weight: normal;
+    font-size: 12.5px;
+  }
+  .dotted-fill {
+    border-bottom: 1px dotted #555;
+    display: inline-block;
+    width: 140px;
+    height: 11px;
+  }
+
+  /* 2. Khung thông tin trận đấu */
+  .info-box {
+    flex-shrink: 0;
+    height: 38px;
+    border: 1.5px solid #000;
+    border-top: 2px solid #000;
+    margin-top: 1.5px;
+    padding: 2px 6px;
+    font-size: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+  }
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .info-field {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+  .line-underline {
+    border-bottom: 1px solid #000;
+    display: inline-block;
+    min-width: 45px;
+    height: 11px;
+  }
+
+  /* 3. Thân biên bản: 2 cột đối xứng tự co giãn theo chiều dọc */
+  .main-body {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    border: 2px solid #000;
+    border-top: none;
+    margin-top: 0;
+  }
+  
+  /* CỘT TRÁI: 50.5% (ĐỘI A & B) */
+  .left-col {
+    width: 50.5%;
+    border-right: 2px solid #000;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  
+  .team-section {
+    flex: 1;
+    min-height: 0;
+    padding: 2px 4px 1px 4px;
+    display: flex;
+    flex-direction: column;
+  }
+  .team-section.team-b {
+    border-top: 1.5px solid #000;
+  }
+  
+  .team-title-row {
+    flex-shrink: 0;
+    height: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    align-items: baseline;
+  }
+  .team-title-row span.line {
+    flex: 1;
+    border-bottom: 1.5px solid #000;
+    margin-left: 5px;
+    height: 10px;
+  }
+  
+  /* Khung Hội ý & Lỗi đồng đội theo đúng mẫu ảnh đính kèm */
+  .team-meta-box {
+    flex-shrink: 0;
+    height: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1px 2px;
+  }
+  
+  .timeout-col { width: 33%; }
+  .meta-header {
+    font-size: 10.5px;
+    font-weight: 600;
+    margin-bottom: 1px;
+  }
+  .timeout-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5px;
+    height: 13.5px;
+  }
+  .timeout-label {
+    width: 22px;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: -0.5px;
+  }
+  .box-cells { display: inline-flex; border: 1.2px solid #000; }
+  .box-cells span {
+    width: 14.5px;
+    height: 11.5px;
+    border-right: 1.2px solid #000;
+    display: inline-block;
+  }
+  .box-cells span:last-child { border-right: none; }
+
+  .team-foul-col { width: 66%; }
+  .foul-grid-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 1.5px;
+    height: 13.5px;
+  }
+  .foul-quarter-group { display: inline-flex; align-items: center; }
+  .quarter-label {
+    width: 19px;
+    font-weight: 600;
+    font-size: 10.5px;
+    letter-spacing: -0.5px;
+  }
+  .foul-boxes { display: inline-flex; border: 1.2px solid #000; }
+  .foul-boxes span {
+    width: 12.5px;
+    height: 11.5px;
+    border-right: 1.2px solid #000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 9px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .foul-boxes span:last-child { border-right: none; }
+  .hcc-boxes { display: inline-flex; border: 1.2px solid #000; }
+  .hcc-boxes span {
+    width: 14.5px;
+    height: 11.5px;
+    border-right: 1.2px solid #000;
+    display: inline-block;
+  }
+  .hcc-boxes span:last-child { border-right: none; }
+  
+  /* Bảng danh sách VĐV co giãn lấp đầy chiều cao còn lại của đội */
+  .roster-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .roster-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    font-size: 8.5px;
+    border: 1.2px solid #000;
+    table-layout: fixed;
+  }
+  .roster-table th, .roster-table td {
+    border: 1px solid #000;
+    padding: 0 1px;
+    text-align: center;
+  }
+  .roster-table th {
+    background: #f0f0f0;
+    font-weight: 600;
+    font-size: 8px;
+    height: 13px;
+  }
+  .roster-table td.name { text-align: left; padding-left: 3px; }
+  .roster-table tr.hlv-row td { background: #fafafa; font-weight: 600; }
+
+  /* CỘT PHẢI: 49.5% (BẢNG ĐIỂM GHI 1 - 138) */
+  .right-col {
+    width: 49.5%;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+  .score-header-bar {
+    flex-shrink: 0;
+    height: 16px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 2px;
+    border-bottom: 1.2px solid #000;
+    background: #f5f5f5;
+    line-height: 16px;
+  }
+  .score-matrix-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .score-block {
+    flex: 1;
+    border-right: 1.5px solid #000;
+    display: flex;
+    flex-direction: column;
+  }
+  .score-block:last-child { border-right: none; }
+  
+  .block-subhead {
+    flex-shrink: 0;
+    height: 14px;
+    display: flex;
+    border-bottom: 1.2px solid #000;
+    background: #ececec;
+    font-weight: 600;
+    font-size: 9px;
+    line-height: 14px;
+  }
+  .block-subhead div { flex: 1; text-align: center; border-right: 1px solid #000; }
+  .block-subhead div:last-child { border-right: none; }
+  
+  .score-table-wrap {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+  }
+  .score-table {
+    width: 100%;
+    height: 100%;
+    border-collapse: collapse;
+    font-size: 8px;
+    table-layout: fixed;
+  }
+  .score-table td {
+    border-bottom: 1px solid #000;
+    border-right: 1px solid #000;
+    text-align: center;
+    padding: 0;
+  }
+  .score-table tr:last-child td { border-bottom: none; }
+  .score-table td:last-child { border-right: none; }
+  .score-table td.pt { font-weight: 600; background: #fbfbfb; width: 14px; }
+  .score-table td.pt-divider { border-right: 1.5px solid #000 !important; }
+  .score-table td.check-box { width: 13px; }
+
+  /* 4. Chân biên bản (Footer) */
+  .footer-box {
+    flex-shrink: 0;
+    height: 82px;
+    border: 1.5px solid #000;
+    border-top: 1.5px solid #000;
+    display: flex;
+    font-size: 9.5px;
+  }
+  .foot-col1 {
+    width: 35%;
+    border-right: 1.5px solid #000;
+    padding: 3px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .foot-col2 {
+    width: 34%;
+    border-right: 1.5px solid #000;
+    padding: 3px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .foot-col3 {
+    width: 31%;
+    padding: 3px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .foot-item { display: flex; align-items: baseline; }
+  .foot-item span.fill-line {
+    border-bottom: 1px solid #000;
+    flex: 1;
+    min-height: 11px;
+    margin-left: 3px;
+  }
+  
+  .quarter-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    line-height: 1.15;
+  }
+  .quarter-row .q-box {
+    border-bottom: 1px solid #000;
+    width: 28px;
+    display: inline-block;
+    text-align: center;
+  }
+
+  /* ================= NÚT THAO TÁC IN ================= */
+  .print-action-bar {
+    position: fixed;
+    top: 15px;
+    right: 20px;
+    display: flex;
+    gap: 10px;
+    z-index: 9999;
+  }
+  .btn-print {
+    background: #0B5394;
+    color: #fff;
+    border: none;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: bold;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    transition: background 0.2s;
+  }
+  .btn-print:hover { background: #083c6c; }
+
+  /* ================= MEDIA PRINT RULES ================= */
+  @media print {
+    body {
+      background: #fff !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    .print-action-bar { display: none !important; }
+    .sheet-container {
+      width: 100% !important;
+      height: 100% !important;
+      max-height: 287mm !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+      border: none !important;
+      page-break-after: avoid !important;
+      page-break-before: avoid !important;
+      page-break-inside: avoid !important;
+      break-inside: avoid !important;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="print-action-bar">
+  <button class="btn-print" onclick="window.print()">🖨 In ngay / Lưu PDF (Đúng 1 trang A4)</button>
+</div>
+
+<div class="sheet-container">
+  <!-- 1. Cặp đấu đầu trang -->
+  <div class="header-match">
+    <div class="team-line">ĐỘI A: <span class="dotted-fill"></span></div>
+    <div class="vs-label">gặp</div>
+    <div class="team-line" style="text-align:right;">ĐỘI B: <span class="dotted-fill"></span></div>
+  </div>
+
+  <!-- 2. Khung thông tin trận đấu -->
+  <div class="info-box">
+    <div class="info-row">
+      <div class="info-field">Ngày: <span class="line-underline" style="min-width:26px;"></span>/<span class="line-underline" style="min-width:26px;"></span>/<span class="line-underline" style="min-width:38px;"></span></div>
+      <div class="info-field">Giờ: <span class="line-underline" style="min-width:40px;"></span></div>
+      <div class="info-field">Trọng tài 1: <span class="line-underline" style="min-width:85px;"></span></div>
+      <div class="info-field">Trọng tài 1': <span class="line-underline" style="min-width:85px;"></span></div>
+    </div>
+    <div class="info-row">
+      <div class="info-field">Trận số: <span class="line-underline" style="min-width:38px;"></span></div>
+      <div class="info-field" style="flex:1; margin:0 12px;">Sân thi đấu: <span class="line-underline" style="flex:1;"></span></div>
+      <div class="info-field">Trọng tài 2: <span class="line-underline" style="min-width:115px;"></span></div>
+    </div>
+  </div>
+
+  <!-- 3. Thân biên bản: 2 cột lớn -->
+  <div class="main-body">
+    <!-- CỘT TRÁI: ĐỘI A & ĐỘI B -->
+    <div class="left-col">
+      <!-- ================= ĐỘI A ================= -->
+      <div class="team-section">
+        <div class="team-title-row">
+          <span>Đội A</span><span class="line"></span>
+        </div>
+        
+        <!-- Khung Hội ý & Lỗi đồng đội chuẩn ảnh mẫu -->
+        <div class="team-meta-box">
+          <!-- Cột Hội ý -->
+          <div class="timeout-col">
+            <div class="meta-header" style="text-align:left; padding-left:14px;">Hội ý</div>
+            <div class="timeout-row">
+              <span class="timeout-label">H1</span>
+              <div class="box-cells"><span></span><span></span></div>
+            </div>
+            <div class="timeout-row">
+              <span class="timeout-label">H2</span>
+              <div class="box-cells"><span></span><span></span><span></span></div>
+            </div>
+            <div class="timeout-row">
+              <span class="timeout-label">OT</span>
+              <div class="box-cells"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+
+          <!-- Cột Lỗi đồng đội -->
+          <div class="team-foul-col">
+            <div class="meta-header">Lỗi đồng đội</div>
+            <div class="foul-grid-row">
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q1</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q2</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+            </div>
+            <div class="foul-grid-row">
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q3</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q4</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+            </div>
+            <div class="foul-grid-row">
+              <div class="foul-quarter-group">
+                <span class="quarter-label" style="width:26px;">HCC</span>
+                <div class="hcc-boxes"><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng danh sách 15 cầu thủ Đội A -->
+        <div class="roster-wrap">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:7.5%;">STT</th>
+                <th rowspan="2" style="width:44.5%;">Tên cầu thủ</th>
+                <th rowspan="2" style="width:9%;">Số áo</th>
+                <th rowspan="2" style="width:9%;">Vào</th>
+                <th colspan="5" style="width:30%;">Lỗi cá nhân</th>
+              </tr>
+              <tr>
+                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>4</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>5</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>6</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>7</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>8</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>9</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>10</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>11</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>12</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>13</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>14</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>15</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr class="hlv-row">
+                <td colspan="2" style="text-align:left; padding-left:4px;">HLV:</td>
+                <td colspan="2" style="font-size:7.5px;">Lỗi HLV:</td>
+                <td></td><td></td><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ================= ĐỘI B ================= -->
+      <div class="team-section team-b">
+        <div class="team-title-row">
+          <span>Đội B</span><span class="line"></span>
+        </div>
+        
+        <!-- Khung Hội ý & Lỗi đồng đội chuẩn ảnh mẫu -->
+        <div class="team-meta-box">
+          <!-- Cột Hội ý -->
+          <div class="timeout-col">
+            <div class="meta-header" style="text-align:left; padding-left:14px;">Hội ý</div>
+            <div class="timeout-row">
+              <span class="timeout-label">H1</span>
+              <div class="box-cells"><span></span><span></span></div>
+            </div>
+            <div class="timeout-row">
+              <span class="timeout-label">H2</span>
+              <div class="box-cells"><span></span><span></span><span></span></div>
+            </div>
+            <div class="timeout-row">
+              <span class="timeout-label">OT</span>
+              <div class="box-cells"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+
+          <!-- Cột Lỗi đồng đội -->
+          <div class="team-foul-col">
+            <div class="meta-header">Lỗi đồng đội</div>
+            <div class="foul-grid-row">
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q1</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q2</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+            </div>
+            <div class="foul-grid-row">
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q3</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+              <div class="foul-quarter-group">
+                <span class="quarter-label">Q4</span>
+                <div class="foul-boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+              </div>
+            </div>
+            <div class="foul-grid-row">
+              <div class="foul-quarter-group">
+                <span class="quarter-label" style="width:26px;">HCC</span>
+                <div class="hcc-boxes"><span></span><span></span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bảng danh sách 15 cầu thủ Đội B -->
+        <div class="roster-wrap">
+          <table class="roster-table">
+            <thead>
+              <tr>
+                <th rowspan="2" style="width:7.5%;">STT</th>
+                <th rowspan="2" style="width:44.5%;">Tên cầu thủ</th>
+                <th rowspan="2" style="width:9%;">Số áo</th>
+                <th rowspan="2" style="width:9%;">Vào</th>
+                <th colspan="5" style="width:30%;">Lỗi cá nhân</th>
+              </tr>
+              <tr>
+                <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>2</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>3</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>4</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>5</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>6</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>7</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>8</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>9</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>10</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>11</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>12</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>13</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>14</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr><td>15</td><td class="name"></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+              <tr class="hlv-row">
+                <td colspan="2" style="text-align:left; padding-left:4px;">HLV:</td>
+                <td colspan="2" style="font-size:7.5px;">Lỗi HLV:</td>
+                <td></td><td></td><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- CỘT PHẢI: BẢNG ĐIỂM GHI (3 CỘT X 46 HÀNG = 138 ĐIỂM) -->
+    <div class="right-col">
+      <div class="score-header-bar">ĐIỂM GHI</div>
+      <div class="score-matrix-wrap">
+        <!-- Khối 1: Điểm 1 - 46 -->
+        <div class="score-block">
+          <div class="block-subhead"><div>A</div><div>B</div></div>
+          <div class="score-table-wrap">
+            <table class="score-table" id="scoreTable1"></table>
+          </div>
+        </div>
+        <!-- Khối 2: Điểm 47 - 92 -->
+        <div class="score-block">
+          <div class="block-subhead"><div>A</div><div>B</div></div>
+          <div class="score-table-wrap">
+            <table class="score-table" id="scoreTable2"></table>
+          </div>
+        </div>
+        <!-- Khối 3: Điểm 93 - 138 -->
+        <div class="score-block">
+          <div class="block-subhead"><div>A</div><div>B</div></div>
+          <div class="score-table-wrap">
+            <table class="score-table" id="scoreTable3"></table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. Chân biên bản (Footer) -->
+  <div class="footer-box">
+    <div class="foot-col1">
+      <div class="foot-item"><strong>Trọng tài bàn:</strong></div>
+      <div class="foot-item">Ghi điểm:<span class="fill-line"></span></div>
+      <div class="foot-item">Thời gian:<span class="fill-line"></span></div>
+      <div style="font-size:8.5px; display:flex; justify-content:space-between; margin-top:1px;">
+        <span>TT 1:<span class="line-underline" style="min-width:26px;"></span></span>
+        <span>TT 2:<span class="line-underline" style="min-width:26px;"></span></span>
+        <span>TT 3:<span class="line-underline" style="min-width:26px;"></span></span>
+      </div>
+    </div>
+    
+    <div class="foot-col2">
+      <div class="quarter-row"><span>Điểm hiệp 1:</span> <span>A: <span class="q-box"></span></span> <span>B: <span class="q-box"></span></span></div>
+      <div class="quarter-row"><span>Điểm hiệp 2:</span> <span>A: <span class="q-box"></span></span> <span>B: <span class="q-box"></span></span></div>
+      <div class="quarter-row"><span>Điểm hiệp 3:</span> <span>A: <span class="q-box"></span></span> <span>B: <span class="q-box"></span></span></div>
+      <div class="quarter-row"><span>Điểm hiệp 4:</span> <span>A: <span class="q-box"></span></span> <span>B: <span class="q-box"></span></span></div>
+      <div class="quarter-row"><span>Hiệp phụ:</span> <span>A: <span class="q-box"></span></span> <span>B: <span class="q-box"></span></span></div>
+    </div>
+
+    <div class="foot-col3">
+      <div style="font-weight:600; text-decoration:underline;">Điểm số cuối cùng:</div>
+      <div class="quarter-row" style="font-size:10px; margin:2px 0;">
+        <span>Đội A: <span class="q-box" style="width:36px; font-weight:600;"></span></span>
+        <span>Đội B: <span class="q-box" style="width:36px; font-weight:600;"></span></span>
+      </div>
+      <div class="foot-item">
+        <strong>Đội thắng:</strong>
+        <span class="fill-line" style="font-weight:600;"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function renderScoreBlock(id, start, end) {
+    const el = document.getElementById(id);
+    let html = '';
+    for (let pt = start; pt <= end; pt++) {
+      html += `<tr>
+        <td class="check-box"></td>
+        <td class="pt pt-divider">${pt}</td>
+        <td class="pt">${pt}</td>
+        <td class="check-box"></td>
+      </tr>`;
+    }
+    el.innerHTML = html;
+  }
+  renderScoreBlock('scoreTable1', 1, 46);
+  renderScoreBlock('scoreTable2', 47, 92);
+  renderScoreBlock('scoreTable3', 93, 138);
+</script>
+</body>
+</html>

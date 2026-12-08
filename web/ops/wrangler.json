@@ -1,0 +1,6 @@
+{
+ "name":"dtr-drive-scheduler",
+ "main":"drive-cron.js",
+ "compatibility_date":"2026-05-15",
+ "triggers":{"crons":["* * * * *"]}
+}

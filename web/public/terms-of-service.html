@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Điều khoản sử dụng — BTC GIẢI ĐẤU (BNU-DESK)</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="shortcut icon" href="/favicon.ico">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta name="theme-color" content="#08233e">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Chakra+Petch:wght@500;600;700;800;900&family=Orbitron:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --card-bg: #ffffff;
+      --border: #08233e;
+      --primary: #0d3b66;
+      --primary-deep: #08233e;
+      --accent-cream: #faf0ca;
+      --gold: #f4d35e;
+      --ink: #08233e;
+      --text: #1e293b;
+      --text-muted: #475569;
+      --green: #10b981;
+      --red: #e63946;
+      --px-shadow-sm: 2px 2px 0px #08233e;
+      --px-shadow: 3px 3px 0px #08233e;
+      --px-shadow-lg: 5px 5px 0px #08233e;
+      --px-transition: 140ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::selection { background: #0d3b66 !important; color: #faf0ca !important; -webkit-text-fill-color: #faf0ca !important; }
+    input, textarea, select { user-select: text !important; -webkit-user-select: text !important; }
+    input::selection, textarea::selection { background: #0d3b66 !important; color: #faf0ca !important; -webkit-text-fill-color: #faf0ca !important; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+    body {
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      background-image: linear-gradient(rgba(13, 59, 102, 0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(13, 59, 102, 0.04) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0;
+      margin: 0;
+    }
+    header.policy-header {
+      background: var(--primary);
+      border-bottom: 3px solid var(--border);
+      padding: 14px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 0 var(--border);
+    }
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      transition: opacity var(--px-transition);
+    }
+    .brand-link:hover { opacity: 0.9; }
+    .brand-logo {
+      width: 40px;
+      height: 34px;
+      object-fit: contain;
+      flex-shrink: 0;
+      image-rendering: pixelated;
+      filter: drop-shadow(1px 1px 0px #08233e);
+    }
+    .brand-domain {
+      font-family: 'Chakra Petch', monospace, sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #ffffff;
+      text-transform: uppercase;
+      line-height: 1.2;
+      white-space: nowrap;
+      text-shadow: 1px 1px 0px #08233e;
+    }
+    .header-actions { display: flex; gap: 10px; align-items: center; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 0;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      cursor: pointer;
+      text-decoration: none;
+      border: 2px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      box-shadow: var(--px-shadow-sm);
+      transition: transform var(--px-transition), box-shadow var(--px-transition), background-color var(--px-transition);
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .btn:hover { background: var(--accent-cream); transform: translate(-1px, -1px); box-shadow: var(--px-shadow); }
+      .btn-primary:hover { background: #fbe17d; }
+    }
+    .btn:active {
+      transform: translate(1px, 1px);
+      box-shadow: 1px 1px 0 var(--border);
+    }
+    .btn-primary { background: var(--gold); border-color: var(--border); color: var(--ink); }
+    .container {
+      max-width: 920px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .policy-card {
+      background: var(--card-bg);
+      border: 2px solid var(--border);
+      border-radius: 0;
+      padding: 40px;
+      box-shadow: var(--px-shadow-lg);
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 0;
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      background: var(--accent-cream);
+      color: var(--ink);
+      border: 2px solid var(--border);
+      box-shadow: var(--px-shadow-sm);
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+      line-height: 1.3;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .updated-date {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      display: block;
+      border-bottom: 2px dashed #cbd5e1;
+      padding-bottom: 16px;
+    }
+    .toc-box {
+      background: var(--accent-cream);
+      border: 2px solid var(--border);
+      border-radius: 0;
+      padding: 20px;
+      margin-bottom: 36px;
+      box-shadow: var(--px-shadow);
+    }
+    .toc-title {
+      font-family: 'Chakra Petch', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+    .toc-list { list-style: none; padding-left: 0; }
+    .toc-list li { margin-bottom: 8px; }
+    .toc-list a { color: var(--primary); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .toc-list a:hover { text-decoration: underline; color: var(--ink); }
+    h2 {
+      font-family: 'Chakra Petch', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 36px;
+      margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-transform: uppercase;
+    }
+    p, ul, ol { margin-bottom: 16px; color: var(--text); font-size: 14.5px; }
+    ul, ol { padding-left: 24px; }
+    li { margin-bottom: 6px; }
+    strong { color: var(--ink); }
+    .callout {
+      background: #eff6ff;
+      border: 2px solid var(--border);
+      border-left: 6px solid var(--primary);
+      padding: 16px 20px;
+      border-radius: 0;
+      box-shadow: var(--px-shadow-sm);
+      margin: 20px 0;
+    }
+    .callout-warning {
+      background: #fef2f2;
+      border-left-color: var(--red);
+    }
+    footer.policy-footer {
+      border-top: 3px solid var(--border);
+      padding: 30px 20px;
+      margin-top: 60px;
+      text-align: center;
+      font-size: 13px;
+      color: #cbd5e1;
+      background: var(--primary);
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-links a { color: var(--accent-cream); text-decoration: none; font-weight: 600; }
+    .footer-links a:hover { color: var(--gold); text-decoration: underline; }
+    @media (max-width: 768px) {
+      .policy-card { padding: 24px 18px; }
+      h1 { font-size: 22px; }
+      header.policy-header { padding: 12px 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="policy-header">
+    <a href="index.html" class="brand-link" aria-label="BNU-DESK — Về trang chủ">
+      <img class="brand-logo" src="logo.png" alt="BNU-DESK" width="40" height="34"><span class="brand-domain">BNU-DESK</span>
+    </a>
+    <div class="header-actions">
+      <button class="btn" onclick="window.print()">🖨 In / PDF</button>
+      <a href="index.html" class="btn btn-primary">← Về Ứng Dụng</a>
+    </div>
+  </header>
+
+  <div class="container">
+    <article class="policy-card">
+      <span class="badge">Quy Định Sử Dụng</span>
+      <h1>ĐIỀU KHOẢN VÀ ĐIỀU KIỆN SỬ DỤNG DỊCH VỤ</h1>
+      <span class="updated-date">Áp dụng cho tên miền <strong>BNU-DESK</strong> & ứng dụng DTR Tournament Desk · Cập nhật ngày 25/10/2026</span>
+
+      <div class="toc-box">
+        <div class="toc-title">MỤC LỤC ĐIỀU HƯỚNG NHANH</div>
+        <ul class="toc-list">
+          <li><a href="#sec-1">1. Chấp thuận và Phạm vi thỏa thuận</a></li>
+          <li><a href="#sec-2">2. Đối tượng và Quyền hạn tài khoản</a></li>
+          <li><a href="#sec-3">3. Quyền và nghĩa vụ của Ban tổ chức giải</a></li>
+          <li><a href="#sec-4">4. Quy định chống phá hoại, chống đánh sập (Anti-Abuse)</a></li>
+          <li><a href="#sec-5">5. Bản quyền và Quyền sở hữu trí tuệ</a></li>
+          <li><a href="#sec-6">6. Tuyên bố miễn trừ trách nhiệm (Disclaimer)</a></li>
+          <li><a href="#sec-7">7. Luật điều chỉnh và Giải quyết tranh chấp</a></li>
+          <li><a href="#sec-8">8. Thông tin liên hệ</a></li>
+        </ul>
+      </div>
+
+      <section id="sec-1">
+        <h2>1. Chấp thuận và Phạm vi thỏa thuận</h2>
+        <p>Bằng việc truy cập, tạo tài khoản hoặc sử dụng dịch vụ tại <strong>BNU-DESK</strong> (bao gồm cả các bản ứng dụng độc lập DTR Tournament Desk), bạn xác nhận đồng ý bị ràng buộc bởi các Điều khoản và Điều kiện này. Nếu bạn đại diện cho một tổ chức, câu lạc bộ hoặc liên đoàn thể thao, bạn cam kết mình có đầy đủ thẩm quyền pháp lý để xác nhận thỏa thuận.</p>
+      </section>
+
+      <section id="sec-2">
+        <h2>2. Đối tượng và Quyền hạn tài khoản</h2>
+        <ul>
+          <li><strong>Ban tổ chức (Chủ giải đấu):</strong> Toàn quyền khởi tạo giải, nhập đội, bốc thăm chia bảng, điều chỉnh lịch thi đấu, phân công sân và khóa kết quả giải đấu.</li>
+          <li><strong>Trọng tài & Bàn thư ký:</strong> Được cấp quyền điều khiển Bảng điểm LED trực tiếp (Live Scoreboard) và ghi nhận Biên bản thi đấu 3x3 (Scoresheet).</li>
+          <li><strong>Vận động viên & Khán giả:</strong> Được theo dõi lịch thi đấu, bảng xếp hạng và tỉ số trực tiếp qua các liên kết công khai do BTC cung cấp.</li>
+        </ul>
+      </section>
+
+      <section id="sec-3">
+        <h2>3. Quyền và nghĩa vụ của Ban tổ chức giải</h2>
+        <p>Ban tổ chức giải đấu cam kết:</p>
+        <ol>
+          <li>Tự chịu trách nhiệm xin giấy phép tổ chức thi đấu theo quy định của pháp luật thể thao Việt Nam tại địa phương tổ chức.</li>
+          <li>Đảm bảo tính chính xác, trung thực của danh sách vận động viên và kết quả trận đấu.</li>
+          <li>Không tải lên các nội dung phản cảm, đồi trụy, bạo lực, vi phạm thuần phong mỹ tục hoặc pháp luật nước CHXHCN Việt Nam.</li>
+          <li>Bảo mật tài khoản đăng nhập của mình; không chia sẻ mật khẩu hoặc phiên đăng nhập cho người không có thẩm quyền.</li>
+        </ol>
+      </section>
+
+      <section id="sec-4">
+        <h2>4. Quy định chống phá hoại, chống đánh sập (Anti-Abuse)</h2>
+        <div class="callout callout-warning">
+          <strong>Nghiêm cấm các hành vi phá hoại:</strong> Hệ thống áp dụng công nghệ giám sát tự động để bảo vệ các giải đấu đang diễn ra trên sân. Mọi hành vi sau đây sẽ bị khóa tài khoản vĩnh viễn và chuyển hồ sơ cho cơ quan an ninh mạng xử lý:
+        </div>
+        <ul>
+          <li><strong>Tấn công từ chối dịch vụ (DoS/DDoS):</strong> Gửi request tự động hàng loạt làm nghẽn mạng hoặc cạn kiệt bộ nhớ máy chủ Cloudflare Worker và cơ sở dữ liệu Cloudflare D1.</li>
+          <li><strong>Spam giải đấu rác:</strong> Hệ thống áp dụng hạn mức tối đa <strong>50 giải đấu trên mỗi tài khoản</strong>. Nghiêm cấm dùng bot/script spam tạo giải đấu ảo.</li>
+          <li><strong>Can thiệp kênh đồng bộ:</strong> Sửa đổi trái phép điểm số trận đấu qua kênh BroadcastChannel hoặc giả mạo API máy chủ.</li>
+          <li><strong>Khai thác lỗ hổng kỹ thuật:</strong> Khai thác lỗi chèn mã (XSS, SQLi, CSV Injection) thay vì thông báo có trách nhiệm cho Ban Quản Trị.</li>
+        </ul>
+      </section>
+
+      <section id="sec-5">
+        <h2>5. Bản quyền và Quyền sở hữu trí tuệ</h2>
+        <p><strong>Sở hữu của Nền tảng:</strong> Toàn bộ mã nguồn, thiết kế đồ họa, hệ thống icon thể thao Pixel Icons, thuật toán bốc thăm xếp lịch đa sân, giao diện Bảng điểm LED 12s Shot Clock và Biên bản thi đấu chuẩn bóng rổ 3x3 thuộc bản quyền độc quyền của <strong>BTC GIẢI ĐẤU</strong>.</p>
+        <p><strong>Sở hữu dữ liệu của Bạn:</strong> Toàn bộ dữ liệu do Ban tổ chức nhập vào hệ thống (tên giải, danh sách đội, tỉ số, hình ảnh) thuộc quyền sở hữu của Ban tổ chức. Bạn có toàn quyền tải về bản sao lưu đầy đủ dưới dạng tệp <strong>JSON</strong> hoặc <strong>Excel</strong> bất kỳ lúc nào.</p>
+      </section>
+
+      <section id="sec-6">
+        <h2>6. Tuyên bố miễn trừ trách nhiệm (Disclaimer)</h2>
+        <ul>
+          <li>Hệ thống cung cấp phần mềm hỗ trợ điều hành và nỗ lực tối đa để duy trì thời gian hoạt động liên tục (Uptime). Tuy nhiên, chúng tôi không chịu trách nhiệm trong các trường hợp bất khả kháng do sự cố hạ tầng internet quốc tế hoặc đứt cáp quang biển.</li>
+          <li>Chúng tôi không chịu trách nhiệm đối với sự cố mất kết nối mạng cục bộ tại nhà thi đấu của bạn. Chúng tôi khuyến nghị Ban tổ chức chuẩn bị sẵn phương án sử dụng bản đóng gói ngoại tuyến (Offline Test Mode) hoặc in biên bản dự phòng.</li>
+          <li>Chúng tôi là đơn vị cung cấp giải pháp công nghệ số hóa, không can thiệp và không chịu trách nhiệm đối với các tranh chấp chuyên môn, quyết định thổi phạt của trọng tài hoặc xích mích giữa các đội bóng trên sân thực tế.</li>
+        </ul>
+      </section>
+
+      <section id="sec-7">
+        <h2>7. Luật điều chỉnh và Giải quyết tranh chấp</h2>
+        <p>Các Điều khoản này được điều chỉnh và giải thích hoàn toàn theo quy định của <strong>Pháp luật nước Cộng hòa Xã hội Chủ nghĩa Việt Nam</strong>. Mọi tranh chấp phát sinh sẽ được ưu tiên giải quyết qua thương lượng hòa giải thiện chí. Nếu không đạt được thỏa thuận sau 30 ngày, tranh chấp sẽ được đưa ra giải quyết tại Tòa án nhân dân có thẩm quyền tại Việt Nam.</p>
+      </section>
+
+      <section id="sec-8">
+        <h2>8. Thông tin liên hệ</h2>
+        <div class="callout">
+          <strong>Ban Quản Trị Hệ Thống BTC GIẢI ĐẤU</strong><br>
+          Website: <a href="" style="color:#60a5fa;"></a><br>
+          Email hỗ trợ: <a href="mailto:team@bnu-desk.local" style="color:#60a5fa;">team@bnu-desk.local</a><br>
+          Fanpage: <a href="#" target="_blank" rel="noopener noreferrer" style="color:#60a5fa;">Đội thi BNU-DESK</a>
+        </div>
+      </section>
+
+    </article>
+  </div>
+
+  <footer class="policy-footer">
+    <div>BTC GIẢI ĐẤU · BNU-DESK — Nền tảng điều hành giải đấu bóng rổ</div>
+    <div class="footer-links">
+      <a href="privacy-policy.html">Chính sách bảo mật</a> ·
+      <a href="terms-of-service.html">Điều khoản sử dụng</a> ·
+      <a href="cookie-policy.html">Chính sách Cookie</a> ·
+      <a href="refund-policy.html">Chính sách hoàn tiền</a>
+    </div>
+  </footer>
+
+</body>
+</html>
