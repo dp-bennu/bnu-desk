@@ -3892,19 +3892,65 @@ async function runAIScheduleGeneration() {
     });
     const out = await res.json();
     if (!res.ok || !out.ok) return toast(out.error || 'AI xếp lịch thất bại.');
-    const byId = new Map(out.schedule.map(s => [s.matchId, s]));
-    state.aiScheduleEvents = Array.isArray(out.blockedRanges) ? out.blockedRanges : [];
+    const blockedRanges = Array.isArray(out.blockedRanges) ? out.blockedRanges : [];
+    state.aiScheduleEvents = blockedRanges;
     state.aiScheduleConfig = { date: schedDate, startTime, endTime, courts, slotMinutes };
+
+    // Build contiguous session windows by subtracting AI-parsed breaks/ceremonies from [startTime..endTime]
+    const toM = hhmm => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };
+    const toT = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+    let windows = [{ s: toM(startTime), e: toM(endTime) }];
+    for (const b of blockedRanges) {
+      if (!/^\d{2}:\d{2}$/.test(b?.start || '') || !/^\d{2}:\d{2}$/.test(b?.end || '')) continue;
+      const bs = toM(b.start), be = toM(b.end);
+      if (be <= bs) continue;
+      windows = windows.flatMap(w => {
+        if (be <= w.s || bs >= w.e) return [w];
+        const parts = [];
+        if (bs > w.s) parts.push({ s: w.s, e: bs });
+        if (be < w.e) parts.push({ s: be, e: w.e });
+        return parts;
+      });
+    }
+    const sessions = windows.map((w, idx) => ({
+      name: idx === 0 ? 'morning' : (idx === 1 ? 'afternoon' : `session_${idx}`),
+      start: toT(w.s),
+      end: toT(w.e),
+    }));
+    if (!sessions.length) sessions.push({ name: 'morning', start: startTime, end: endTime });
+
+    // Order matches using AI priority + Engine.scheduleWithSessions (from btcgiaidau engine)
+    const aiOrder = new Map(out.schedule.map((s, idx) => [s.matchId, idx]));
+    const items = [];
+    const twoStageDivIds = [];
     for (const dv of targetDivs) {
       dv.date = schedDate;
+      if (dv.stageType === 'two_stage' || (dv.groupCount || 0) > 1) twoStageDivIds.push(dv.id);
       for (const m of (dv.matches || [])) {
-        const s = byId.get(m.id);
-        if (s) {
-          m.court = Number(s.court);
-          m.time = /^\d{2}:\d{2}$/.test(s.time) ? `${schedDate}T${s.time}:00+07:00` : s.time;
-        }
+        items.push(Object.assign(m, { divId: dv.id }));
       }
     }
+    items.sort((a, b) => (aiOrder.get(a.id) ?? 9999) - (aiOrder.get(b.id) ?? 9999));
+
+    const restMin = state.restMinutes || 15;
+    state.courtsCount = courts;
+    state.slotMinutes = slotMinutes;
+    state.slotMinutesGroup = slotMinutes;
+    state.restMinutes = restMin;
+    state.scheduleSessions = {
+      morning: sessions[0] ? { start: sessions[0].start, end: sessions[0].end } : { start: startTime, end: endTime },
+      afternoon: sessions[1] ? { start: sessions[1].start, end: sessions[1].end } : { start: startTime, end: endTime },
+    };
+
+    Engine.scheduleWithSessions(
+      items,
+      schedDate,
+      sessions,
+      { group: slotMinutes, ko: Math.max(slotMinutes, 20) },
+      courts,
+      restMin,
+      { staggerKo: true, koCourtAllocation: state.koCourtAllocation || 'semis_finals_1court', twoStageDivIds }
+    );
     save();
     render();
     const rEl = document.getElementById('aiSchedReasoning');
