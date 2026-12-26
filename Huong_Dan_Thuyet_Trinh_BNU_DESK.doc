@@ -1,0 +1,127 @@
+<html xmlns:o="urn:schemas-microsoft-com:office:office"
+xmlns:w="urn:schemas-microsoft-com:office:word"
+xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta charset="utf-8">
+<title>Hướng Dẫn Hiểu &amp; Thuyết Trình Dự Án BNU-DESK</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11.5pt; line-height: 1.55; color: #1e293b; max-width: 820px; margin: 24px auto; }
+  h1 { color: #0d3b66; font-size: 20pt; border-bottom: 3px solid #0d3b66; padding-bottom: 6px; }
+  h2 { color: #0369a1; font-size: 14.5pt; margin-top: 20px; border-left: 4px solid #0284c7; padding-left: 10px; }
+  h3 { color: #0f172a; font-size: 12pt; margin-top: 14px; }
+  .box { background: #f8fafc; border: 1px solid #cbd5e1; padding: 12px 14px; margin: 10px 0; }
+  .warn { background: #fefce8; border: 1px solid #ca8a04; padding: 10px 14px; margin: 10px 0; }
+  code { background: #e2e8f0; padding: 1px 5px; font-family: Consolas, monospace; font-size: 10.5pt; }
+  pre { background: #0f172a; color: #f8fafc; padding: 10px 12px; font-family: Consolas, monospace; font-size: 10pt; }
+  ul, ol { margin-top: 6px; margin-bottom: 10px; }
+  li { margin-bottom: 5px; }
+</style>
+</head>
+<body>
+
+<h1>HƯỚNG DẪN HIỂU &amp; THUYẾT TRÌNH DỰ ÁN BNU-DESK</h1>
+<p><i>Tài liệu dành cho người mới bắt đầu hoàn toàn (chưa biết lập trình và chưa biết Antigravity), giải thích dễ hiểu như cho học sinh cấp 2 để tự tin mang dự án đi thi và phản biện trước Ban Giám khảo.</i></p>
+
+<h2>Phần 0: Antigravity là gì &amp; Cách đưa link Git dự án vào tạo Project</h2>
+
+<h3>0.1. Antigravity là gì?</h3>
+<p><b>Antigravity</b> là một phần mềm hỗ trợ lập trình bằng trí tuệ nhân tạo (AI) của Google. Bạn có thể hình dung Antigravity giống như một <b>người bạn kỹ sư phần mềm ngồi ngay bên cạnh mình</b>:</p>
+<ul>
+  <li>Bạn không cần nhớ thuộc lòng các câu lệnh lập trình phức tạp; bạn chỉ cần nhắn bằng tiếng Việt (ví dụ: <i>"sửa giúp mình nút bấm này"</i>, <i>"chạy thử web lên"</i>, <i>"đẩy code lên GitHub"</i>).</li>
+  <li>Antigravity sẽ tự đọc toàn bộ thư mục dự án, sửa đúng chỗ cần sửa, kiểm tra lỗi và khởi động ứng dụng cho bạn xem kết quả ngay.</li>
+</ul>
+
+<h3>0.2. Cách đưa link Git của web dự thi vào máy để tạo Project trong Antigravity</h3>
+<p>Toàn bộ mã nguồn của dự án đã được lưu trên GitHub tại địa chỉ:<br>
+<code>https://github.com/dp-bennu/bnu-desk.git</code></p>
+
+<div class="box">
+  <b>Các bước mở dự án trên một máy tính mới:</b>
+  <ol>
+    <li><b>Tải mã nguồn từ GitHub về máy:</b> Mở cửa sổ dòng lệnh (CMD hoặc PowerShell) tại thư mục bạn muốn lưu dự án, gõ lệnh:
+      <pre>git clone https://github.com/dp-bennu/bnu-desk.git</pre>
+    </li>
+    <li><b>Mở Project trong Antigravity:</b> Mở phần mềm <b>Antigravity</b> &rarr; chọn <b>Open Folder (Mở thư mục)</b> &rarr; chọn đúng thư mục <code>bnu-desk</code> vừa tải về.<br>
+    <i>(Mẹo: Nếu chưa tải về, bạn cũng có thể mở một thư mục trống trong Antigravity rồi dán thẳng link <code>https://github.com/dp-bennu/bnu-desk.git</code> vào khung chat và bảo Antigravity tải về mở giúp.)</i></li>
+    <li><b>Thêm khóa bí mật Gemini API Key:</b> Vì lý do bảo mật cuộc thi, file chứa khóa AI không được đẩy lên GitHub. Bạn tạo file <code>bnu-desk/web/.env.local</code> và điền 1 dòng:
+      <pre>GEMINI_API_KEY=DÁN_KEY_CỦA_BẠN_VÀO_ĐÂY</pre>
+    </li>
+    <li><b>Cài thư viện (chỉ làm 1 lần đầu tiên):</b>
+      <ul>
+        <li>Trong thư mục <code>bnu-desk/web</code>, chạy: <code>npm install</code></li>
+        <li>Trong thư mục <code>bnu-desk/ai-tracker</code>, chạy: <code>pip install -r requirements.txt</code></li>
+      </ul>
+    </li>
+    <li><b>Chạy ứng dụng:</b> Nhấp đúp vào file <code>start.bat</code> trong thư mục <code>bnu-desk</code>. Trình duyệt sẽ tự mở tại <code>http://127.0.0.1:5173/</code>.</li>
+  </ol>
+</div>
+
+<h2>Phần 1: BNU-DESK làm ra để giải quyết vấn đề gì?</h2>
+<p>Khi trường học hoặc câu lạc bộ tổ chức một giải bóng rổ (3x3 hoặc 5x5), Ban tổ chức thường gặp 3 việc rất vất vả:</p>
+<ol>
+  <li><b>Chia bảng &amp; xếp lịch:</b> Phải tính xem đội nào gặp đội nào, giờ nào, sân nào để không bị đá 2 trận liên tiếp mà không có thời gian nghỉ.</li>
+  <li><b>Ghi điểm &amp; đọc thống kê:</b> Phải có người ngồi bàn bấm điểm, bấm lỗi, đếm 2 điểm / 3 điểm / ném phạt.</li>
+  <li><b>Chiếu bảng điểm &amp; livestream:</b> Muốn có bảng điểm đẹp như giải chuyên nghiệp thì bình thường phải thuê thiết bị đắt tiền.</li>
+</ol>
+<p><b>BNU-DESK</b> gộp tất cả việc đó vào <b>1 phần mềm chạy ngay trên máy tính</b>, có <b>AI làm trợ lý</b> từ lúc lập lịch cho tới lúc theo dõi cầu thủ trên sân.</p>
+
+<h2>Phần 2: Cấu trúc app — "Bộ não" và "Đôi mắt" chạy cùng nhau</h2>
+<p>Khi bạn bấm đúp file <code>start.bat</code>, máy tính sẽ bật <b>2 chương trình nhỏ</b> chạy song song:</p>
+<ul>
+  <li><b>1. Phần Web Quản trị ("Bộ não" — thư mục <code>web/</code>, chạy tại <code>http://127.0.0.1:5173</code>):</b>
+    Là màn hình chính trên trình duyệt để tạo giải, nhập đội, nhờ AI chia bảng/xếp lịch, mở bảng điểm, biên bản và Livestream Studio. Dữ liệu giải lưu trực tiếp trên trình duyệt (<code>localStorage</code>) nên F5 vẫn còn nguyên.</li>
+  <li><b>2. Phần AI Nhìn hình ("Đôi mắt" — thư mục <code>ai-tracker/</code>, chạy tại <code>http://127.0.0.1:5000</code>):</b>
+    Là chương trình Python (<code>AIbongro.py</code>) xem video trận đấu (từ camera OBS hoặc file <code>.mp4</code>) để khoanh khung cầu thủ, vẽ đường bóng và đếm chỉ số FIBA. Mọi thông số được nhập ngay trong mục <b>Livestream Studio</b> trên web, và nút <b>AI Sync</b> trên bảng điểm sẽ tự lấy điểm từ AI về mỗi 2 giây.</li>
+</ul>
+
+<h2>Phần 3: App dùng AI ở 3 chỗ nào? (Trọng tâm thuyết trình)</h2>
+
+<h3>3.1. AI Chia bảng &amp; Tạo cặp đấu</h3>
+<ul>
+  <li><b>Nút bấm:</b> <code>&#10024; AI Chia bảng &amp; Tạo trận đấu</code> trong mục <b>Chia bảng</b>.</li>
+  <li><b>Cách chạy:</b> Web gửi danh sách đội + số bảng + ghi chú lên máy chủ nội bộ (<code>/api/ai-schedule</code>) gọi <b>Gemini AI</b> (<code>gemini-flash-lite-latest</code>) để chia bảng cân bằng và sinh đầy đủ các cặp đấu vòng tròn.</li>
+</ul>
+
+<h3>3.2. AI Xếp lịch thi đấu thông minh (Kết hợp AI + Thuật toán)</h3>
+<ul>
+  <li><b>Nút bấm:</b> <code>&#10024; AI Xếp lịch thi đấu</code> trong mục <b>Lịch thi đấu</b>.</li>
+  <li><b>Điểm ăn tiền khi phản biện:</b> Nhóm kết hợp <b>AI hiểu tiếng Việt</b> + <b>Thuật toán xếp lịch chuẩn (<code>Engine.scheduleWithSessions</code>)</b>:
+    <ul>
+      <li><b>Gemini AI</b> đọc ghi chú tự nhiên (VD: <i>"9h khai mạc 30p"</i>, <i>"tiếp tục nghỉ từ 12h đến 13h30"</i>) và cộng dồn qua nhiều lần nhập để chừa ra các khoảng giờ nghỉ.</li>
+      <li><b>Thuật toán xếp lịch</b> cắt khung giờ <code>Từ &ndash; Đến</code> quanh các khoảng nghỉ đó rồi xếp trận đảm bảo: đúng trình tự <i>Vòng bảng &rarr; Bán kết &rarr; Tranh hạng 3 &rarr; Chung kết</i>, mỗi đội nghỉ tối thiểu <b>15 phút</b> giữa 2 trận, và không trùng sân.</li>
+    </ul>
+  </li>
+</ul>
+
+<h3>3.3. AI Tracker VĐV (Xem video &amp; Thống kê FIBA)</h3>
+<ul>
+  <li><b>Nút bấm:</b> <code>&#9654; Khởi chạy AI Tracker</code> trong <b>Livestream Studio</b>.</li>
+  <li><b>Tại sao dùng 2 loại AI cùng lúc?</b>
+    <ol>
+      <li><b>YOLOv8 + Giữ ID cầu thủ (<code>PersistentPlayerReID</code>) + Theo dõi bóng (<code>SmartBallTracker</code>) — chạy tại máy:</b> Phản xạ nhanh từng khung hình để khoanh người, giữ đúng ID cầu thủ khi di chuyển và vẽ vệt bóng.</li>
+      <li><b>Gemini AI (<code>gemini-flash-lite-latest</code>) — phân tích clip ngắn:</b> Đọc <b>số áo</b> và hiểu luật bóng rổ để ghi nhận sự kiện FIBA (2 điểm, 3 điểm, ném phạt, rebound, assist, steal, block, lỗi cá nhân...).</li>
+    </ol>
+  </li>
+</ul>
+
+<h2>Phần 4: Kịch bản Demo 3 phút khi đi thi</h2>
+<ol>
+  <li><b>Mở app:</b> Chạy <code>start.bat</code> &rarr; trình duyệt mở <code>http://127.0.0.1:5173</code>.</li>
+  <li><b>Tạo giải (10 giây):</b> Bấm <b>+ Tạo giải đấu</b>, chọn 3x3 hoặc 5x5, thêm nhanh 6&ndash;8 đội.</li>
+  <li><b>Demo AI Chia bảng (20 giây):</b> Vào <b>Chia bảng</b> &rarr; bấm <b>&#10024; AI Chia bảng &amp; Tạo trận đấu</b>.</li>
+  <li><b>Demo AI Xếp lịch (40 giây):</b> Vào <b>Lịch thi đấu</b>, gõ ghi chú <i>"9h khai mạc 30p"</i> &rarr; bấm xếp lịch; sau đó gõ thêm <i>"nghỉ trưa 12h đến 13h30"</i> &rarr; bấm lại để giám khảo thấy AI giữ nguyên cả 2 khoảng nghỉ.</li>
+  <li><b>Demo AI Tracker &amp; Bảng điểm (60 giây):</b> Vào <b>Livestream Studio</b> &rarr; chọn file video mẫu <code>.mp4</code> (hoặc camera OBS) &rarr; bấm <b>&#9654; Khởi chạy AI Tracker</b>, rồi mở <b>Bảng điểm</b> bật <b>AI Sync</b> để thấy điểm tự đồng bộ.</li>
+</ol>
+
+<h2>Phần 5: Trả lời nhanh 4 câu hỏi "khó" của Giám khảo</h2>
+<div class="warn">
+  <ul>
+    <li><b>"API Key có bị lộ khi nộp code không?"</b> &rarr; Không. Key nằm trong file <code>.env.local</code> (đã chặn bằng <code>.gitignore</code>), chỉ máy chủ nội bộ đọc, trình duyệt không thấy được.</li>
+    <li><b>"Nếu AI nhìn nhầm số áo khi cầu thủ che nhau thì sao?"</b> &rarr; Trên Bảng điểm và Biên bản luôn có nút sửa tay ngay lập tức; AI đóng vai trợ lý giảm tải chứ không thay thế hoàn toàn trọng tài.</li>
+    <li><b>"Tại sao giữ cả nút bấm tay?"</b> &rarr; Vì sân ngoài trời có thể ngược sáng hoặc góc camera xa; kết hợp AI + chỉnh tay giúp dùng được thật ngoài sân.</li>
+    <li><b>"Nếu mất mạng thì sao?"</b> &rarr; Giao diện web, thuật toán xếp lịch và nhận diện khung người YOLOv8 vẫn chạy ở máy; chỉ phần gọi Gemini mới cần Internet.</li>
+  </ul>
+</div>
+
+</body>
+</html>
