@@ -3807,7 +3807,9 @@ function schedule(){
   const curStart = savedCfg.startTime || (firstVN ? firstVN.slice(11, 16) : '08:00');
   const curEnd = savedCfg.endTime || '18:00';
   const curCourts = savedCfg.courts || (schedItems.length ? Math.max(1, ...schedItems.map(m => Number(m.court) || 1)) : 2);
-  const curSlot = savedCfg.slotMinutes || (is5x5 ? 60 : 20);
+  const curGroupDur = savedCfg.groupDuration || state.slotMinutesGroup || (is5x5 ? 50 : 17);
+  const curKoDur = savedCfg.koDuration || state.slotMinutesKo || (is5x5 ? 60 : 20);
+  const curAiNote = savedCfg.note || '';
   return `<div class="schedule-header-top">
     <div class="schedule-title-block"><h2 id="scheduleScopeTitle">${activeDivObj ? `Lịch thi đấu · ${esc(activeDivObj.name)}` : 'Lịch thi đấu toàn giải'}</h2><span id="scheduleScopeSummary" class="muted">${scopedItems.length} trận đấu · ${scopedItems.filter(m=>m.score).length} trận hoàn thành${!activeDivObj && divs.length > 1 ? ` · ${divs.length} nội dung` : ''}</span></div>
     <div class="schedule-view-tabs" role="tablist">
@@ -3833,22 +3835,25 @@ function schedule(){
   <div class="schedule-toolbar-bar">
     <input class="search-box" placeholder="Tìm đội, sân, nội dung..." value="${esc(scheduleFilter)}" oninput="scheduleFilter=this.value;renderScheduleTable()">
     <div class="schedule-toolbar-actions">
-      ${isOwner?`<div class="schedule-action-group" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-        <label style="font-size:12px;margin:0">Ngày: <input id="aiSchedDate" type="date" value="${esc(curDate)}" style="padding:4px 6px"></label>
-        <label style="font-size:12px;margin:0">Từ: <input id="aiSchedStart" type="time" value="${esc(curStart)}" style="padding:4px 6px"></label>
-        <label style="font-size:12px;margin:0">Đến: <input id="aiSchedEnd" type="time" value="${esc(curEnd)}" style="padding:4px 6px"></label>
-        <label style="font-size:12px;margin:0">Sân: <input id="aiSchedCourts" type="number" min="1" max="12" value="${curCourts}" style="width:52px;padding:4px 6px"></label>
-        <label style="font-size:12px;margin:0">Phút/trận: <input id="aiSchedSlot" type="number" min="10" max="120" value="${curSlot}" style="width:58px;padding:4px 6px"></label>
-        <input id="aiSchedNote" placeholder="Thêm ghi chú cho AI (VD: 12h-13h30 nghỉ)..." style="width:210px;padding:5px 8px;font-size:12px">
-        <button type="button" class="primary" id="btnAiSchedule" onclick="runAIScheduleGeneration()">✨ AI Xếp lịch thi đấu</button>
-      </div><span class="schedule-action-divider" aria-hidden="true"></span>`:''}
       <div class="schedule-action-group">
         <button class="primary" onclick="exportScheduleDialog()">Xuất lịch thi đấu</button>
       </div>
       ${isOwner?`<span class="schedule-action-divider" aria-hidden="true"></span><button type="button" id="scheduleClearBtn" class="danger" onclick="clearAllSchedule()" title="Xoá toàn bộ giờ thi đấu và phân sân hiện tại (giữ nguyên đội & điểm số)">Xoá toàn bộ lịch</button>`:''}
     </div>
   </div>
-  ${isOwner ? '<p id="aiSchedReasoning" class="muted" style="margin:4px 0 12px;font-size:12px;"><b>AI Xếp lịch:</b> Toàn bộ việc phân sân và sắp khung giờ do Gemini AI tự động tính toán để tránh trùng lịch thi đấu của các đội.</p>' : ''}
+  ${isOwner ? `<div class="panel" style="padding:10px 12px;margin:8px 0 10px;background:#f0f9ff;border-color:#0284c7;display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <strong style="font-size:12px;color:#0369a1;">✨ AI Xếp lịch:</strong>
+    <label style="font-size:12px;margin:0">Từ ngày <input id="aiSchedDate" type="date" value="${esc(curDate)}" style="padding:4px 6px"></label>
+    <label style="font-size:12px;margin:0">Từ <input id="aiSchedStart" type="time" value="${esc(curStart)}" style="padding:4px 6px"></label>
+    <label style="font-size:12px;margin:0">Đến <input id="aiSchedEnd" type="time" value="${esc(curEnd)}" style="padding:4px 6px"></label>
+    <label style="font-size:12px;margin:0">Sân <input id="aiSchedCourts" type="number" min="1" max="12" value="${curCourts}" style="width:52px;padding:4px 6px"></label>
+    <label style="font-size:12px;margin:0" title="Thời lượng mỗi trận vòng bảng (phút)">Vòng bảng (p) <input id="aiSchedGroupDur" type="number" min="5" max="120" value="${curGroupDur}" style="width:54px;padding:4px 6px"></label>
+    <label style="font-size:12px;margin:0" title="Thời lượng mỗi trận vòng trong / loại trực tiếp (phút)">Vòng trong (p) <input id="aiSchedKoDur" type="number" min="5" max="120" value="${curKoDur}" style="width:54px;padding:4px 6px"></label>
+    <input id="aiSchedNote" value="${esc(curAiNote)}" placeholder="Ghi chú AI (VD: Nam sân 1 Nữ sân 2, nghỉ 12h-13h30, từ bán kết đánh 1 sân)..." oninput="updateAINoteSuggestions()" onkeydown="if(event.key==='Enter'){event.preventDefault();updateAINoteSuggestions();}" style="flex:1;min-width:220px;padding:5px 8px;font-size:12px">
+    <button type="button" class="primary" id="btnAiSchedule" onclick="runAIScheduleGeneration()">${schedItems.length ? '✨ AI Xếp lại toàn bộ' : '✨ AI Phân tích & Gợi ý lịch'}</button>
+  </div>
+  <div id="aiNoteOptions" style="display:none;margin:0 0 10px;padding:8px 12px;background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;font-size:12.5px"></div>
+  <p id="aiSchedReasoning" class="muted" style="margin:0 0 10px;font-size:12px;">${state.aiScheduleSummary ? `<b>AI đã xếp lịch:</b> ${esc(state.aiScheduleSummary)}` : '<b>Gợi ý AI:</b> Nhập thời lượng vòng bảng / vòng trong và ghi chú — AI sẽ phân tích và đưa ra nhiều phương án để bạn chọn cho phù hợp với giải đấu.'}</p>` : ''}
   ${aiEvsHtml}
   <div id="scheduleList">${renderScheduleItems(items)}</div>`;
 }
@@ -3857,18 +3862,61 @@ async function runAIScheduleGeneration() {
   if (!isOwner) return;
   const divs = state.divisions || [];
   const targetDivs = scheduleDivisionFilter === 'all' ? divs : divs.filter(dv => dv.id === scheduleDivisionFilter);
-  const matches = targetDivs.flatMap(dv => (dv.matches || []).map(m => ({ id: m.id, a: m.a, b: m.b, group: m.group, round: m.round, stage: m.stage })));
+  const draftKoByDiv = {};
+  const matches = targetDivs.flatMap(dv => {
+    let dvMatches = [...(dv.matches || [])];
+    const isTwoStage = ['two_stage','two_stage_group','two_stage_overall','two_stage_double'].includes(dv.format || state.format || '') || dv.stageType === 'two_stage' || (dv.slots && (dv.groupCount || 0) > 1);
+    if (state.sport !== 'basketball_5x5' && isTwoStage && dvMatches.length > 0 && !dvMatches.some(m => m.stage === 'ko')) {
+      const tempDiv = { ...dv, matches: [...dvMatches] };
+      ensurePlayoffMatches(tempDiv);
+      const addedKo = tempDiv.matches.filter(m => m.stage === 'ko');
+      if (addedKo.length) {
+        draftKoByDiv[dv.id] = addedKo;
+        dvMatches = [...dvMatches, ...addedKo];
+      }
+    }
+    return dvMatches.map(m => ({
+      id: m.id,
+      divisionId: dv.id,
+      divisionName: dv.name,
+      a: m.a,
+      b: m.b,
+      aFrom: m.aFrom || null,
+      bFrom: m.bFrom || null,
+      aFromLoser: m.aFromLoser || null,
+      bFromLoser: m.bFromLoser || null,
+      group: m.group,
+      round: m.round,
+      stage: m.stage
+    }));
+  });
   if (!matches.length) return toast('Chưa có trận đấu nào. Hãy vào mục Chia bảng để AI tạo cặp đấu trước.');
-  const teams = targetDivs.flatMap(dv => (dv.teams || []).map(t => ({ id: t.id, name: t.name, group: t.group })));
+  const teams = targetDivs.flatMap(dv => (dv.teams || []).map(t => ({
+    id: t.id,
+    name: t.name,
+    group: t.group,
+    divisionId: dv.id,
+    divisionName: dv.name
+  })));
+  const divisionsMeta = targetDivs.map(dv => ({
+    id: dv.id,
+    name: dv.name,
+    date: dv.date || '',
+    teamCount: (dv.teams || []).length,
+    matchCount: (dv.matches || []).length + (draftKoByDiv[dv.id]?.length || 0)
+  }));
   const courts = Number(document.getElementById('aiSchedCourts')?.value) || 2;
   const schedDate = document.getElementById('aiSchedDate')?.value || new Date().toISOString().slice(0, 10);
   const startTime = document.getElementById('aiSchedStart')?.value || '08:00';
   const endTime = document.getElementById('aiSchedEnd')?.value || '18:00';
   if (endTime <= startTime) return toast('Giờ kết thúc phải sau giờ bắt đầu.');
-  const slotMinutes = Number(document.getElementById('aiSchedSlot')?.value) || 20;
+  const defaultGroup = state.sport === 'basketball_5x5' ? 50 : 17;
+  const defaultKo = state.sport === 'basketball_5x5' ? 60 : 20;
+  const groupDuration = Math.max(5, Math.min(120, Number(document.getElementById('aiSchedGroupDur')?.value) || defaultGroup));
+  const koDuration = Math.max(5, Math.min(120, Number(document.getElementById('aiSchedKoDur')?.value) || defaultKo));
   const note = (document.getElementById('aiSchedNote')?.value || '').trim();
   const btn = document.getElementById('btnAiSchedule');
-  if (btn) { btn.disabled = true; btn.textContent = 'AI đang xếp lịch...'; }
+  if (btn) { btn.disabled = true; btn.textContent = 'AI đang phân tích...'; }
   try {
     const res = await fetch('/api/ai-schedule', {
       method: 'POST',
@@ -3876,6 +3924,7 @@ async function runAIScheduleGeneration() {
       body: JSON.stringify({
         mode: 'schedule',
         divisionName: targetDivs.map(dv => dv.name).join(', '),
+        divisions: divisionsMeta,
         sport: state.sport,
         teams,
         matches,
@@ -3883,92 +3932,359 @@ async function runAIScheduleGeneration() {
         scheduleDate: schedDate,
         startTime,
         endTime,
-        slotMinutes,
+        slotMinutes: groupDuration,
+        groupDuration,
+        matchDuration: groupDuration,
+        koDuration,
         restMinutes: state.restMinutes || 15,
-        matchDuration: state.sport === 'basketball_5x5' ? 50 : (state.slotMinutesGroup || 17),
         existingBlockedRanges: Array.isArray(state.aiScheduleEvents) ? state.aiScheduleEvents : [],
-        note,
-      }),
+        note
+      })
     });
     const out = await res.json();
-    if (!res.ok || !out.ok) return toast(out.error || 'AI xếp lịch thất bại.');
-    const blockedRanges = Array.isArray(out.blockedRanges) ? out.blockedRanges : [];
-    state.aiScheduleEvents = blockedRanges;
-    state.aiScheduleConfig = { date: schedDate, startTime, endTime, courts, slotMinutes };
-
-    // Build contiguous session windows by subtracting AI-parsed breaks/ceremonies from [startTime..endTime]
-    const toM = hhmm => { const [h, m] = String(hhmm).split(':').map(Number); return h * 60 + m; };
-    const toT = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
-    let windows = [{ s: toM(startTime), e: toM(endTime) }];
-    for (const b of blockedRanges) {
-      if (!/^\d{2}:\d{2}$/.test(b?.start || '') || !/^\d{2}:\d{2}$/.test(b?.end || '')) continue;
-      const bs = toM(b.start), be = toM(b.end);
-      if (be <= bs) continue;
-      windows = windows.flatMap(w => {
-        if (be <= w.s || bs >= w.e) return [w];
-        const parts = [];
-        if (bs > w.s) parts.push({ s: w.s, e: bs });
-        if (be < w.e) parts.push({ s: be, e: w.e });
-        return parts;
-      });
-    }
-    const sessions = windows.map((w, idx) => ({
-      name: idx === 0 ? 'morning' : (idx === 1 ? 'afternoon' : `session_${idx}`),
-      start: toT(w.s),
-      end: toT(w.e),
-    }));
-    if (!sessions.length) sessions.push({ name: 'morning', start: startTime, end: endTime });
-
-    // Order matches using AI priority + Engine.scheduleWithSessions (from btcgiaidau engine)
-    const aiOrder = new Map(out.schedule.map((s, idx) => [s.matchId, idx]));
-    const items = [];
-    const twoStageDivIds = [];
-    for (const dv of targetDivs) {
-      dv.date = schedDate;
-      if (dv.stageType === 'two_stage' || (dv.groupCount || 0) > 1) twoStageDivIds.push(dv.id);
-      for (const m of (dv.matches || [])) {
-        items.push(Object.assign(m, { divId: dv.id }));
-      }
-    }
-    items.sort((a, b) => (aiOrder.get(a.id) ?? 9999) - (aiOrder.get(b.id) ?? 9999));
-
-    const restMin = state.restMinutes || 15;
-    state.courtsCount = courts;
-    state.slotMinutes = slotMinutes;
-    state.slotMinutesGroup = slotMinutes;
-    state.restMinutes = restMin;
-    state.scheduleSessions = {
-      morning: sessions[0] ? { start: sessions[0].start, end: sessions[0].end } : { start: startTime, end: endTime },
-      afternoon: sessions[1] ? { start: sessions[1].start, end: sessions[1].end } : { start: startTime, end: endTime },
-    };
-
-    Engine.scheduleWithSessions(
-      items,
+    if (!res.ok || !out.ok || !Array.isArray(out.schedule)) return toast(out.error || 'AI xếp lịch thất bại.');
+    const options = Array.isArray(out.options) && out.options.length ? out.options : [{
+      id: 'default',
+      label: 'Phương án 1: Đề xuất tối ưu',
+      badge: 'Đề xuất',
+      description: out.reasoning || '',
+      schedule: out.schedule,
+      blockedRanges: out.blockedRanges || [],
+      daysCreated: out.daysCreated || [schedDate],
+      divisionPlan: out.divisionPlan || [],
+      daySummaries: [],
+      durations: out.durations || { group: groupDuration, ko: koDuration, rest: state.restMinutes || 15 },
+      reasoning: out.reasoning || ''
+    }];
+    window._pendingAiSchedule = {
+      out,
+      options,
+      targetDivIds: targetDivs.map(dv => dv.id),
+      draftKoByDiv,
       schedDate,
-      sessions,
-      { group: slotMinutes, ko: Math.max(slotMinutes, 20) },
+      startTime,
+      endTime,
       courts,
-      restMin,
-      { staggerKo: true, koCourtAllocation: state.koCourtAllocation || 'semis_finals_1court', twoStageDivIds }
-    );
-    save();
-    render();
-    const rEl = document.getElementById('aiSchedReasoning');
-    if (rEl && out.reasoning) rEl.innerHTML = `<b>AI đã xếp lịch:</b> ${esc(out.reasoning)}`;
-    toast(`AI đã xếp lịch cho ${out.schedule.length} trận đấu!`);
+      groupDuration,
+      koDuration,
+      note
+    };
+    openAIScheduleOptionsModal();
   } catch (e) {
-    toast('Lỗi kết nối AI xếp lịch.');
+    toast(e?.message || 'Lỗi kết nối AI xếp lịch.');
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '✨ AI Xếp lịch thi đấu'; }
+    if (btn) {
+      btn.disabled = false;
+      const hasSched = (state.divisions || []).some(dv => (dv.matches || []).some(m => m.time));
+      btn.textContent = hasSched ? '✨ AI Xếp lại toàn bộ' : '✨ AI Phân tích & Gợi ý lịch';
+    }
   }
 }
 window.runAIScheduleGeneration = runAIScheduleGeneration;
+
+function openAIScheduleOptionsModal() {
+  const pending = window._pendingAiSchedule;
+  if (!pending || !pending.options?.length) return;
+  const { out, options, note, courts } = pending;
+  const pn = out.parsedNote || {};
+  const fmtD = dStr => String(dStr || '').split('-').reverse().join('/');
+  const highlights = Array.isArray(pn.highlights) ? pn.highlights : [];
+  const effGrp = pn.groupDuration || pending.groupDuration;
+  const effKo = pn.koDuration || pending.koDuration;
+  const effRest = pn.restMinutes ?? (state.restMinutes || 15);
+
+  const cardsHtml = options.map((opt, idx) => {
+    const isRec = idx === 0;
+    const dur = opt.durations || { group: effGrp, ko: effKo, rest: effRest };
+    const dayRows = (opt.daySummaries || []).map(ds => {
+      const stageBits = [
+        ds.groupCount ? `${ds.groupCount} vòng bảng` : '',
+        ds.koCount ? `${ds.koCount} vòng trong` : ''
+      ].filter(Boolean).join(' · ');
+      const breakBit = ds.afterBreakTime ? ` · Sau nghỉ mở lại đúng <b>${esc(ds.afterBreakTime)}</b>` : '';
+      return `<div style="font-size:12px;color:#334155;margin-top:3px">• Ngày <b>${esc(fmtD(ds.date))}</b>: <b>${esc(ds.firstTime)}–${esc(ds.lastEndTime)}</b> (${stageBits}${breakBit})</div>`;
+    }).join('');
+    const divRows = (opt.divisionPlan || []).map(dp =>
+      `<span class="tag" style="background:#e0f2fe;color:#0c4a6e;margin:2px 4px 2px 0;font-size:11.5px">${esc(dp.divisionName)}: ${dp.dates.map(fmtD).join(', ')} (Sân ${dp.courts.join(',')})</span>`
+    ).join('');
+    return `<div style="border:2px solid ${isRec ? '#0284c7' : '#cbd5e1'};background:${isRec ? '#f0f9ff' : '#fff'};padding:12px 14px;margin-bottom:10px;border-radius:4px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px">
+        <strong style="font-size:14px;color:#0f172a">${esc(opt.label)}</strong>
+        <span class="tag" style="background:${isRec ? '#0284c7' : '#e2e8f0'};color:${isRec ? '#fff' : '#334155'};font-weight:700">${esc(opt.badge || `PA ${idx + 1}`)}</span>
+      </div>
+      <p style="margin:0 0 8px;font-size:12.5px;color:#475569;line-height:1.45">${esc(opt.description || opt.reasoning || '')}</p>
+      <div style="font-size:12px;color:#0f172a;background:#fff;border:1px solid #e2e8f0;padding:8px 10px;margin-bottom:8px">
+        <div><b>${opt.schedule.length} trận</b> · <b>${(opt.daysCreated || []).length} ngày</b> · Vòng bảng <b>${dur.group}p</b>${dur.ko !== dur.group ? ` · Vòng trong <b>${dur.ko}p</b>` : ''} · Nghỉ tối thiểu <b>${dur.rest}p</b></div>
+        ${dayRows}
+        ${divRows ? `<div style="margin-top:6px">${divRows}</div>` : ''}
+      </div>
+      <div style="display:flex;justify-content:flex-end">
+        <button type="button" class="${isRec ? 'primary' : ''}" onclick="applyAIScheduleOption(${idx})">✓ Áp dụng phương án này</button>
+      </div>
+    </div>`;
+  }).join('');
+
+  dialog(`<div style="max-width:680px">
+    <h2 style="margin:0 0 6px">✨ Chọn phương án xếp lịch từ AI</h2>
+    <p class="muted" style="margin:0 0 10px;font-size:12.5px">AI đã phân tích cấu hình (${courts} sân · Vòng bảng <b>${effGrp}p</b> · Vòng trong <b>${effKo}p</b> · Nghỉ tối thiểu <b>${effRest}p</b>)${note ? ` và ghi chú "<i>${esc(note)}</i>"` : ''}.</p>
+    ${highlights.length ? `<div style="background:#fefce8;border:1px solid #ca8a04;padding:8px 10px;margin-bottom:12px;font-size:12px;color:#713f12"><b>📌 Đã nhận diện từ ghi chú:</b> ${highlights.map(h => `<span class="tag" style="background:#fde047;color:#1e293b;margin:2px 4px 2px 0">${esc(h)}</span>`).join('')}</div>` : ''}
+    <div style="max-height:58vh;overflow-y:auto;padding-right:4px">${cardsHtml}</div>
+    <div class="actions" style="margin-top:12px;justify-content:flex-end">
+      <button type="button" onclick="closeModal()">Huỷ / Sửa lại ghi chú</button>
+    </div>
+  </div>`);
+}
+window.openAIScheduleOptionsModal = openAIScheduleOptionsModal;
+
+function applyAIScheduleOption(idx) {
+  const pending = window._pendingAiSchedule;
+  const opt = pending?.options?.[idx];
+  if (!pending || !opt || !Array.isArray(opt.schedule)) return;
+  const { targetDivIds, draftKoByDiv, schedDate, startTime, endTime, courts, note } = pending;
+  const targetDivs = (state.divisions || []).filter(dv => targetDivIds.includes(dv.id));
+
+  pushScheduleUndo('AI xếp lịch thi đấu');
+
+  const byId = new Map(opt.schedule.map(s => [s.matchId, s]));
+  const effBlocked = Array.isArray(opt.blockedRanges) ? opt.blockedRanges : [];
+  const effGroup = opt.durations?.group || pending.groupDuration;
+  const effKo = opt.durations?.ko || pending.koDuration;
+  const effRest = opt.durations?.rest ?? (state.restMinutes || 15);
+
+  state.aiScheduleEvents = effBlocked;
+  state.slotMinutes = effGroup;
+  state.slotMinutesGroup = effGroup;
+  state.slotMinutesKo = effKo;
+  state.restMinutes = effRest;
+  state.courtsCount = courts;
+  state.aiScheduleConfig = {
+    date: schedDate,
+    startTime,
+    endTime,
+    courts,
+    slotMinutes: effGroup,
+    groupDuration: effGroup,
+    koDuration: effKo,
+    note
+  };
+
+  const sortedBreaks = [...effBlocked]
+    .filter(b => b?.start && b?.end && b.start > startTime && b.end < endTime)
+    .sort((a, b) => a.start.localeCompare(b.start));
+  if (sortedBreaks.length) {
+    state.scheduleSessions = {
+      morning: { start: startTime, end: sortedBreaks[0].start },
+      afternoon: { start: sortedBreaks[0].end, end: endTime },
+      evening: { enabled: false, start: '18:30', end: '21:30' }
+    };
+  } else {
+    state.scheduleSessions = {
+      morning: { start: startTime, end: endTime },
+      afternoon: { start: startTime, end: endTime },
+      evening: { enabled: false, start: '18:30', end: '21:30' }
+    };
+  }
+
+  const divPlanText = Array.isArray(opt.divisionPlan) && opt.divisionPlan.length > 1
+    ? ' [' + opt.divisionPlan.map(dp => `${dp.divisionName}: ${dp.dates.map(d => d.split('-').reverse().join('/')).join(', ')} (Sân ${dp.courts.join(',')})`).join(' · ') + ']'
+    : '';
+  state.aiScheduleSummary = `${opt.label} — ${opt.reasoning || ''}${divPlanText}`;
+
+  for (const dv of targetDivs) {
+    if (draftKoByDiv?.[dv.id]?.length && !(dv.matches || []).some(m => m.stage === 'ko')) {
+      dv.matches = [...(dv.matches || []), ...draftKoByDiv[dv.id]];
+      updateKoPlaceholderMatches(dv);
+    }
+    const dvDates = [];
+    for (const m of (dv.matches || [])) {
+      const s = byId.get(m.id);
+      if (s) {
+        const mDate = /^\d{4}-\d{2}-\d{2}$/.test(s.date || '') ? s.date : schedDate;
+        m.court = Number(s.court) || 1;
+        m.time = /^\d{2}:\d{2}$/.test(s.time || '') ? `${mDate}T${s.time}:00+07:00` : s.time;
+        dvDates.push(mDate);
+      }
+    }
+    if (dvDates.length) {
+      dvDates.sort();
+      dv.date = dvDates[0];
+    }
+  }
+
+  const daysCreated = Array.isArray(opt.daysCreated) ? opt.daysCreated : [];
+  if (daysCreated.length > 1) {
+    state.scheduleDays = daysCreated.map((dStr, i) => ({
+      date: dStr,
+      label: `Ngày ${i + 1}`,
+      sessions: {
+        morning: state.scheduleSessions.morning,
+        afternoon: sortedBreaks.length ? state.scheduleSessions.afternoon : { start: '', end: '' }
+      }
+    }));
+  } else if (scheduleDivisionFilter === 'all') {
+    delete state.scheduleDays;
+  }
+
+  window._pendingAiSchedule = null;
+  closeModal();
+  save();
+  render();
+  toast(`✓ Đã áp dụng ${opt.label} (${opt.schedule.length} trận${daysCreated.length > 1 ? ` · ${daysCreated.length} ngày` : ''})!`);
+}
+window.applyAIScheduleOption = applyAIScheduleOption;
+
 function removeAIScheduleEvent(idx) {
   if (!isOwner || !Array.isArray(state.aiScheduleEvents)) return;
   state.aiScheduleEvents.splice(idx, 1);
-  save(); render();
+  save();
+  render();
 }
 window.removeAIScheduleEvent = removeAIScheduleEvent;
+
+function updateAINoteSuggestions() {
+  const box = document.getElementById('aiNoteOptions');
+  if (!box) return;
+  const note = (document.getElementById('aiSchedNote')?.value || '').trim();
+  const divs = state.divisions || [];
+  const targetDivs = scheduleDivisionFilter === 'all' ? divs : divs.filter(dv => dv.id === scheduleDivisionFilter);
+  const schedMatches = targetDivs.flatMap(dv => (dv.matches || []).filter(m => m.time));
+  if (!note || !schedMatches.length) {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+
+  const toMins = s => { const [h, m] = String(s || '08:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+  const toHHMM = mins => `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+  const fmt = (h, m) => toHHMM(Math.min(23, Number(h)) * 60 + Math.min(59, Number(m || 0)));
+  const toVN = iso => { const ms = Date.parse(iso); return isNaN(ms) ? null : new Date(ms + 7 * 3600000).toISOString(); };
+
+  const curDate = document.getElementById('aiSchedDate')?.value || toVN(schedMatches[0].time)?.slice(0, 10) || new Date().toISOString().slice(0, 10);
+  const curStart = document.getElementById('aiSchedStart')?.value || '08:00';
+  const dayTimes = schedMatches
+    .map(m => ({ m, vn: toVN(m.time) }))
+    .filter(x => x.vn && x.vn.slice(0, 10) === curDate)
+    .map(x => ({
+      s: toMins(x.vn.slice(11, 16)),
+      dur: x.m.stage === 'ko' ? (state.slotMinutesKo || 20) : (state.slotMinutesGroup || 17)
+    }))
+    .sort((a, b) => a.s - b.s);
+  const firstM = dayTimes.length ? dayTimes[0].s : toMins(curStart);
+  const lastEndM = dayTimes.length ? Math.max(...dayTimes.map(x => x.s + x.dur)) : toMins(curStart) + 60;
+
+  let explicit = null;
+  const rangeM = note.match(/(\d{1,2})\s*[h:]\s*(\d{0,2})\s*(?:-|–|đến|tới|->)\s*(\d{1,2})\s*[h:]\s*(\d{0,2})/i);
+  if (rangeM) {
+    const s = fmt(rangeM[1], rangeM[2]), e = fmt(rangeM[3], rangeM[4]);
+    if (toMins(e) > toMins(s)) explicit = { start: s, end: e, label: /khai\s*mạc/i.test(note) ? 'Lễ Khai Mạc' : (/bế\s*mạc|trao\s*giải/i.test(note) ? 'Bế mạc / Trao giải' : 'Giờ nghỉ') };
+  } else {
+    const durM = note.match(/(\d{1,2})\s*[h:]\s*(\d{0,2})[^\d]{0,20}(?:khai\s*mạc|nghỉ|tạm\s*dừng|bế\s*mạc)[^\d]{0,15}(\d{1,3})\s*(p|phút|m|min)/i);
+    if (durM) {
+      const s = toMins(fmt(durM[1], durM[2])), dur = Math.max(5, Math.min(240, Number(durM[3])));
+      explicit = { start: toHHMM(s), end: toHHMM(s + dur), label: /khai\s*mạc/i.test(note) ? `Lễ Khai Mạc (${dur}p)` : `Nghỉ (${dur}p)` };
+    }
+  }
+
+  const options = [];
+  let title = '';
+  let defaultLabel = 'Sự kiện';
+  if (explicit) {
+    title = `📌 Áp dụng vào lịch hiện tại (${curDate.split('-').reverse().join('/')}) mà không xếp lại toàn bộ:`;
+    defaultLabel = explicit.label;
+    options.push({ start: explicit.start, end: explicit.end, label: explicit.label, desc: `Chèn ${explicit.start}–${explicit.end} & tự dời trận trùng` });
+  } else if (/khai\s*mạc/i.test(note)) {
+    title = `🎤 Chọn khung giờ Lễ Khai Mạc cho lịch hiện tại (${curDate.split('-').reverse().join('/')}):`;
+    defaultLabel = 'Lễ Khai Mạc';
+    if (firstM - 30 >= 360) {
+      options.push({ start: toHHMM(firstM - 30), end: toHHMM(firstM), label: 'Lễ Khai Mạc', desc: `${toHHMM(firstM - 30)}–${toHHMM(firstM)} (Trước trận đầu · không dời trận)` });
+    }
+    const s0 = toMins(curStart);
+    options.push({ start: curStart, end: toHHMM(s0 + 30), label: 'Lễ Khai Mạc', desc: `${curStart}–${toHHMM(s0 + 30)} (30p · tự dời trận trùng)` });
+    options.push({ start: curStart, end: toHHMM(s0 + 45), label: 'Lễ Khai Mạc', desc: `${curStart}–${toHHMM(s0 + 45)} (45p · tự dời trận trùng)` });
+  } else if (/nghỉ|trưa|tạm\s*dừng/i.test(note)) {
+    title = `⏸️ Chọn khung giờ nghỉ cho lịch hiện tại (${curDate.split('-').reverse().join('/')}):`;
+    defaultLabel = 'Giờ nghỉ';
+    options.push({ start: '11:30', end: '13:00', label: 'Nghỉ trưa', desc: '11:30–13:00 (90p)' });
+    options.push({ start: '12:00', end: '13:00', label: 'Nghỉ trưa', desc: '12:00–13:00 (60p)' });
+    options.push({ start: '12:00', end: '13:30', label: 'Nghỉ trưa', desc: '12:00–13:30 (90p)' });
+  } else if (/bế\s*mạc|trao\s*giải/i.test(note)) {
+    title = `🏆 Chọn khung giờ Bế mạc / Trao giải (${curDate.split('-').reverse().join('/')}):`;
+    defaultLabel = 'Bế mạc / Trao giải';
+    options.push({ start: toHHMM(lastEndM), end: toHHMM(lastEndM + 30), label: 'Bế mạc / Trao giải', desc: `${toHHMM(lastEndM)}–${toHHMM(lastEndM + 30)} (Sau trận cuối · 30p)` });
+  } else {
+    box.style.display = 'none';
+    box.innerHTML = '';
+    return;
+  }
+
+  const seen = new Set();
+  const uniq = options.filter(o => { const k = `${o.start}-${o.end}`; if (seen.has(k)) return false; seen.add(k); return true; });
+  const defStart = uniq[0]?.start || curStart;
+  const defEnd = uniq[0]?.end || toHHMM(toMins(curStart) + 30);
+
+  box.innerHTML = `<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+    <strong style="color:#92400e">${esc(title)}</strong>
+    ${uniq.map(o => `<button type="button" onclick="applyAINoteEvent('${esc(o.start)}','${esc(o.end)}','${esc(o.label)}','${esc(curDate)}')" style="padding:4px 9px;font-size:12px;background:#fef3c7;border:1px solid #d97706;border-radius:6px;cursor:pointer;color:#78350f;font-weight:600">${esc(o.desc)}</button>`).join('')}
+    <span style="display:inline-flex;align-items:center;gap:4px;margin-left:4px">
+      <input id="aiCustomEvStart" type="time" value="${esc(defStart)}" style="padding:2px 4px;font-size:12px">–<input id="aiCustomEvEnd" type="time" value="${esc(defEnd)}" style="padding:2px 4px;font-size:12px">
+      <button type="button" class="primary" onclick="applyAINoteEvent(document.getElementById('aiCustomEvStart').value,document.getElementById('aiCustomEvEnd').value,'${esc(defaultLabel)}','${esc(curDate)}')" style="padding:4px 9px;font-size:12px">Áp dụng giờ này</button>
+    </span>
+  </div>`;
+  box.style.display = 'block';
+}
+window.updateAINoteSuggestions = updateAINoteSuggestions;
+
+function applyAINoteEvent(startHHMM, endHHMM, label, dateStr) {
+  if (!isOwner) return;
+  const toMins = s => { const [h, m] = String(s || '').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+  const toHHMM = mins => `${String(Math.floor(mins / 60)).padStart(2, '0')}:${String(mins % 60).padStart(2, '0')}`;
+  const toVN = iso => { const ms = Date.parse(iso); return isNaN(ms) ? null : new Date(ms + 7 * 3600000).toISOString(); };
+  if (!/^\d{2}:\d{2}$/.test(startHHMM || '') || !/^\d{2}:\d{2}$/.test(endHHMM || '') || toMins(endHHMM) <= toMins(startHHMM)) {
+    return toast('Khung giờ kết thúc phải sau giờ bắt đầu.');
+  }
+  const evS = toMins(startHHMM), evE = toMins(endHHMM);
+  pushScheduleUndo(`Áp dụng ${label} (${startHHMM}–${endHHMM})`);
+  if (!Array.isArray(state.aiScheduleEvents)) state.aiScheduleEvents = [];
+  if (!state.aiScheduleEvents.some(e => e.start === startHHMM && e.end === endHHMM)) {
+    state.aiScheduleEvents.push({ start: startHHMM, end: endHHMM, label: label || 'Sự kiện' });
+  }
+
+  const divs = state.divisions || [];
+  const targetDivs = scheduleDivisionFilter === 'all' ? divs : divs.filter(dv => dv.id === scheduleDivisionFilter);
+  const targetDate = dateStr || document.getElementById('aiSchedDate')?.value || new Date().toISOString().slice(0, 10);
+
+  const dayMatches = [];
+  for (const dv of targetDivs) {
+    for (const m of (dv.matches || [])) {
+      const vn = m.time ? toVN(m.time) : null;
+      if (vn && vn.slice(0, 10) === targetDate) {
+        const dur = m.stage === 'ko' ? (state.slotMinutesKo || 20) : (state.slotMinutesGroup || 17);
+        dayMatches.push({ m, s: toMins(vn.slice(11, 16)), dur });
+      }
+    }
+  }
+  const overlapping = dayMatches.filter(x => x.s < evE && x.s + x.dur > evS);
+  let shiftedCount = 0;
+  if (overlapping.length) {
+    const earliestOverlapS = Math.min(...overlapping.map(x => x.s));
+    const shift = evE - earliestOverlapS;
+    if (shift > 0) {
+      for (const x of dayMatches) {
+        if (x.s >= earliestOverlapS) {
+          x.m.time = `${targetDate}T${toHHMM(x.s + shift)}:00+07:00`;
+          shiftedCount++;
+        }
+      }
+    }
+  }
+
+  save();
+  render();
+  toast(shiftedCount
+    ? `✓ Đã thêm ${label} (${startHHMM}–${endHHMM}) và dời ${shiftedCount} trận tránh trùng giờ!`
+    : `✓ Đã thêm ${label} (${startHHMM}–${endHHMM}) vào lịch hiện tại!`);
+}
+window.applyAINoteEvent = applyAINoteEvent;
 
 function renderScheduleItems(items){
   if(!items.length)return `<div class="panel">${empty('Chưa có trận đấu','Lịch thi đấu sẽ xuất hiện tại đây khi Ban tổ chức công bố hoặc xếp lịch.')}</div>`;
@@ -5613,6 +5929,7 @@ function clearAllSchedule(skipConfirm = false) {
   }
   state.aiScheduleEvents = [];
   state.aiScheduleConfig = null;
+  state.aiScheduleSummary = '';
   const msg = `Bạn có chắc chắn muốn XÓA TOÀN BỘ LỊCH THI ĐẤU (giờ & sân của ${scheduledCount} trận)?\n\nDanh sách đội, bảng đấu và điểm số hiện có vẫn được giữ nguyên.\nBạn có thể bấm "↩ Hoàn tác" (Ctrl+Z) nếu muốn khôi phục lại.`;
   if (!skipConfirm && typeof confirm === 'function' && !confirm(msg)) return;
 
